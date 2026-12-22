@@ -28,15 +28,15 @@ export const QuestionMap = memo(function QuestionMap({
   return (
     <nav className={styles.map} aria-label="Plan des questions">
       <div>
-        <h2 className={styles.title}>Plan du test</h2>
-        <p className={styles.count}>
+        <h2 className={styles.title} data-morph="text">Plan du test</h2>
+        <p className={styles.count} data-morph="text">
           {Object.keys(answers).length} réponses sur {TOTAL_QUESTIONS}
         </p>
       </div>
       <ul className={styles.tiers}>
         {TIERS.map((tier) => (
           <li key={tier.difficulty}>
-            <p className={styles.tierName}>
+            <p className={styles.tierName} data-morph="">
               <SolidGlyph solid={tier.solid} size={16} />
               {tier.difficulty}
             </p>
@@ -56,6 +56,7 @@ export const QuestionMap = memo(function QuestionMap({
                     key={question.id}
                     type="button"
                     className={styles.cell}
+                    data-morph=""
                     data-current={isCurrent || undefined}
                     data-answered={isAnswered || undefined}
                     aria-current={isCurrent ? 'step' : undefined}
@@ -73,7 +74,7 @@ export const QuestionMap = memo(function QuestionMap({
       </ul>
       <ul className={styles.legend} aria-hidden="true">
         {LEGEND.map((item) => (
-          <li key={item.kind}>
+          <li key={item.kind} data-morph="">
             <span className={styles.swatch} data-kind={item.kind} />
             {item.label}
           </li>

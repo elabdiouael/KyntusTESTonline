@@ -1,0 +1,30 @@
+.kinetic {
+  position: relative;
+  cursor: default;
+}
+
+.word {
+  display: inline-block;
+}
+
+.letter {
+  --p: 0;
+  display: inline-block;
+  color: color-mix(in srgb, var(--cobalt) calc(var(--p) * 100%), var(--ink));
+  transform: translateY(calc(var(--p) * -0.05em)) scale(calc(1 + var(--p) * 0.06), calc(1 + var(--p) * 0.26));
+  transform-origin: 50% 82%;
+  transition:
+    transform 700ms var(--ease-spring),
+    color 500ms ease;
+}
+
+.kinetic[data-live] .letter {
+  transition-duration: 160ms, 160ms;
+  transition-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    transform: none;
+  }
+}

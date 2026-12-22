@@ -26,15 +26,16 @@
 }
 
 .panel {
-  composes: acrylic from '../../styles/surfaces.module.css';
+  composes: acrylic facet from '../../styles/surfaces.module.css';
   position: relative;
   width: min(100%, 30rem);
   padding: 2rem;
-  border-radius: var(--r-xl);
+  --r: var(--r-xl);
   box-shadow: var(--specular), var(--shadow-3);
 }
 
 .title {
+  --tone: var(--ink);
   font-size: var(--text-xl);
 }
 

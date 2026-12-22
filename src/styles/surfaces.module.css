@@ -17,6 +17,36 @@
 }
 
 /*
+ * Surface taillée. Au survol, deux coins opposés sont coupés net comme les facettes d'un
+ * cristal, les deux autres se resserrent. Sans `corner-shape`, les coins restent arrondis
+ * et la forme devient asymétrique. Régler --r, jamais border-radius.
+ */
+.facet {
+  --r: var(--r-l);
+  --cut: 1.5;
+  position: relative;
+  isolation: isolate;
+  border-radius: calc(var(--r) * (1 - var(--on) * 0.55))
+    calc(var(--r) * (1 + var(--on) * (var(--cut) - 1)));
+  corner-shape: round superellipse(calc(1 - var(--on)));
+  border-color: color-mix(in srgb, var(--cobalt) calc(var(--on) * 46%), var(--line));
+  box-shadow:
+    var(--specular),
+    0 1px 2px rgba(9, 32, 87, 0.05),
+    0 calc(14px + var(--on) * 12px) calc(32px + var(--on) * 20px) -14px
+      rgba(0, 72, 224, calc(0.2 + var(--on) * 0.18));
+  transition: var(--morph);
+}
+
+/* Zone de survol fixe : couper un coin ou soulever la carte ne fait pas perdre le curseur. */
+.facet::before {
+  content: '';
+  position: absolute;
+  inset: -1px -1px calc(var(--on) * -8px);
+  z-index: -1;
+}
+
+/*
  * Carte inclinable. `useTilt` écrit --rx, --ry (inclinaison), --mx, --my (reflet)
  * et --lit (intensité). Seuls transform et opacity changent.
  */
@@ -27,12 +57,17 @@
   --my: 0px;
   --lit: 0;
   position: relative;
-  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
-  transition: transform var(--t-slow) var(--ease-out);
+  --lift: 6px;
+  --follow: var(--t-slow);
+  transform: perspective(900px) translateY(calc(var(--on) * var(--lift) * -1)) rotateX(var(--rx))
+    rotateY(var(--ry));
+  transition:
+    transform var(--follow) var(--ease-out),
+    var(--morph);
 }
 
 .tilt[data-tilting] {
-  transition-duration: 90ms;
+  --follow: 180ms;
 }
 
 .sheen {
@@ -40,6 +75,7 @@
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
+  corner-shape: inherit;
   pointer-events: none;
 }
 

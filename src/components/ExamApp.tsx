@@ -11,11 +11,13 @@ import { EXAM_CONFIG } from '@/config/exam';
 import { QUESTIONS } from '@/data/questions';
 import { useExamLockdown } from '@/hooks/useExamLockdown';
 import { useExamSession } from '@/hooks/useExamSession';
+import { useTouchMorph } from '@/hooks/useMorphInput';
 import { computeScore } from '@/lib/scoring';
 import type { FinishReason } from '@/types/exam';
 
 /** Machine à trois états : briefing → examen verrouillé → résultats. */
 export function ExamApp() {
+  useTouchMorph();
   const api = useExamSession();
   const { session, restoredMidExam, start, finish, reset } = api;
   const [confirmingFinish, setConfirmingFinish] = useState(false);

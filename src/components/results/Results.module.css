@@ -8,7 +8,7 @@
   pointer-events: none;
 }
 
-.page :is(button, a, input, [data-interactive]) {
+.page :is(button, a, input, [data-interactive], [data-morph]) {
   pointer-events: auto;
 }
 
@@ -42,12 +42,15 @@
 }
 
 .finish {
+  /* Au-dessus des chiffres géants, dont la boîte déborde vers le haut. */
+  position: relative;
+  z-index: 1;
   margin-top: 0.5rem;
   color: var(--ink-soft);
 }
 
 .finish[data-reason='violations'] {
-  color: var(--crimson-ink);
+  --tone: var(--crimson-ink);
   font-weight: 560;
 }
 
@@ -64,6 +67,12 @@
 
 .scoreValue {
   font-size: clamp(6.5rem, 13vw, 11.5rem);
+  color: color-mix(in srgb, var(--cobalt) calc(var(--on) * 100%), var(--ink));
+  transform: skewX(calc(var(--on) * -7deg)) scaleY(calc(1 + var(--on) * 0.07));
+  transform-origin: 0 100%;
+  transition:
+    transform 640ms var(--ease-spring),
+    color var(--t-slow) ease;
 }
 
 .scoreTotal {
@@ -74,6 +83,7 @@
 }
 
 .verdict {
+  --tone: var(--ink);
   max-width: 24rem;
   margin-top: 1.625rem;
   font-size: var(--text-l);
@@ -101,9 +111,10 @@
 }
 
 .card {
-  composes: acrylic from '../../styles/surfaces.module.css';
+  composes: acrylic facet from '../../styles/surfaces.module.css';
   padding: 1.75rem;
-  border-radius: var(--r-xl);
+  --r: var(--r-xl);
+  --lift: 4px;
   pointer-events: auto;
 }
 
@@ -113,6 +124,7 @@
 
 .side {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-column: span 5;
   gap: 1.25rem;
 }
@@ -123,6 +135,7 @@
 
 .cardHead {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
@@ -138,6 +151,12 @@
   font-weight: 660;
   letter-spacing: -0.04em;
   line-height: 1;
+  color: color-mix(in srgb, var(--cobalt) calc(var(--on) * 100%), var(--ink));
+  transform: scale(calc(1 + var(--on) * 0.08));
+  transform-origin: 100% 60%;
+  transition:
+    transform 520ms var(--ease-spring),
+    color var(--t-base) ease;
 }
 
 .cardFigure small {
@@ -171,14 +190,19 @@
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: inherit;
+  border-radius: calc(var(--r-m) * (1 - var(--on) * 0.5)) calc(var(--r-m) * (1 + var(--on) * 0.5));
+  corner-shape: round superellipse(calc(1 - var(--on)));
   background: var(--ice);
-  opacity: 0;
-  transition: opacity var(--t-fast) ease;
+  opacity: var(--on);
+  transform: scale(calc(0.97 + var(--on) * 0.03), calc(0.8 + var(--on) * 0.2));
+  transition:
+    opacity var(--t-base) ease,
+    transform var(--t-slow) var(--ease-spring),
+    var(--morph);
 }
 
-.tierRow[data-active]::before {
-  opacity: 1;
+.tierRow[data-active] {
+  --on: 1;
 }
 
 .tierRow > * {
@@ -187,6 +211,8 @@
 
 .tierName {
   font-weight: 600;
+  transform: translateX(calc(var(--on) * 5px));
+  transition: transform var(--t-slow) var(--ease-spring);
 }
 
 .tierCells {
@@ -199,6 +225,22 @@
   height: 0.75rem;
   border-radius: 4px;
   background: var(--ice-deep);
+  transform: skewX(calc(var(--on) * -20deg)) scaleY(calc(1 + var(--on) * 0.5));
+  transition: transform 520ms var(--ease-spring);
+}
+
+/* Les cinq cases basculent l'une après l'autre. */
+.tierCell:nth-child(2) {
+  transition-delay: 35ms;
+}
+.tierCell:nth-child(3) {
+  transition-delay: 70ms;
+}
+.tierCell:nth-child(4) {
+  transition-delay: 105ms;
+}
+.tierCell:nth-child(5) {
+  transition-delay: 140ms;
 }
 
 .tierCell[data-outcome='correct'] {
@@ -223,7 +265,12 @@
   place-items: center;
   width: 3.5rem;
   height: 3.5rem;
-  border-radius: 18px;
+  border-radius: calc(18px + var(--on) * 2px);
+  corner-shape: superellipse(calc(1 - var(--on)));
+  transform: rotate(calc(var(--on) * -6deg)) scale(calc(1 + var(--on) * 0.08));
+  transition:
+    transform 520ms var(--ease-spring),
+    var(--morph);
   background: linear-gradient(180deg, #10b981, var(--emerald));
   color: var(--white);
   box-shadow:
@@ -280,8 +327,12 @@
   width: 0.75rem;
   height: 0.75rem;
   border: 2px solid var(--white);
-  border-radius: 50%;
+  border-radius: calc(50% - var(--on) * 34%);
   background: var(--crimson);
+  transform: rotate(calc(var(--on) * 45deg)) scale(calc(1 + var(--on) * 0.35));
+  transition:
+    transform 520ms var(--ease-spring),
+    border-radius 420ms var(--ease-out);
 }
 
 .event time {
@@ -290,6 +341,11 @@
 
 .event strong {
   font-weight: 600;
+  color: color-mix(in srgb, var(--crimson-ink) calc(var(--on) * 100%), var(--ink));
+  transform: translateX(calc(var(--on) * 6px));
+  transition:
+    transform var(--t-slow) var(--ease-spring),
+    color var(--t-base) ease;
 }
 
 .event span {
@@ -331,7 +387,7 @@
 @media (max-width: 620px) {
   .card {
     padding: 1.25rem;
-    border-radius: var(--r-l);
+    --r: var(--r-l);
   }
   .tierRow {
     grid-template-columns: 1.75rem 1fr auto;

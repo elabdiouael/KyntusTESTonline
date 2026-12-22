@@ -55,6 +55,12 @@
   --t-base: 220ms;
   --t-slow: 420ms;
 
+  /* Survol : 0 au repos, 1 quand l'élément « data-morph » le plus proche est survolé. */
+  --on: 0;
+  --morph:
+    border-radius 520ms var(--ease-spring), corner-shape 520ms var(--ease-out),
+    border-color 260ms ease, background-color 260ms ease, box-shadow 420ms var(--ease-out);
+
   /* Typographie */
   --font-sans: var(--font-mona), 'Segoe UI', system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
@@ -156,6 +162,43 @@ svg {
 ::selection {
   background: var(--cobalt);
   color: var(--white);
+}
+
+/* ─────────────────────────────── Survol ───────────────────────────────
+ * Un seul interrupteur, --on. Chaque composant décide de la forme qu'il en tire.
+ * Souris : survol. Tactile : contact (data-touch) et passage au centre (data-near).
+ */
+[data-morph] {
+  --on: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-morph]:hover:not(:disabled) {
+    --on: 1;
+  }
+}
+
+[data-morph][data-touch]:not(:disabled),
+[data-morph][data-near] {
+  --on: 1;
+}
+
+/* Texte courant : l'encre cobalt le traverse de gauche à droite. */
+[data-morph='text'][data-morph] {
+  color: transparent;
+  background: linear-gradient(90deg, var(--cobalt) 45%, var(--tone, var(--ink-soft)) 55%) 100% 0 /
+    225% 100% no-repeat;
+  background-position-x: calc(100% - var(--on) * 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-position 640ms var(--ease-out);
+}
+
+@media (forced-colors: active) {
+  [data-morph='text'][data-morph] {
+    color: CanvasText;
+    background: none;
+  }
 }
 
 /* ─────────────────────── Verrouillage pendant le test ─────────────────────── */

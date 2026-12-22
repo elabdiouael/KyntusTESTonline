@@ -33,7 +33,7 @@
   letter-spacing: -0.045em;
 }
 
-.title span {
+.title > span {
   display: block;
 }
 
@@ -47,19 +47,20 @@
 /* L'orbite déborde un peu de sa colonne : elle est plus grande que le cadre. */
 .anchor {
   align-self: center;
-  width: calc(100% + 3 * var(--gutter) / 2);
+  width: calc(100% + var(--gutter));
   height: min(82svh, 48rem);
 }
 
 /* ───────────── Formulaire de départ ───────────── */
 .form {
-  composes: glass from '../../styles/surfaces.module.css';
+  composes: glass facet from '../../styles/surfaces.module.css';
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.125rem;
   max-width: 33rem;
   margin-top: 2.25rem;
   padding: 1.5rem;
-  border-radius: var(--r-xl);
+  --r: var(--r-xl);
 }
 
 .label {
@@ -73,9 +74,11 @@
   width: 100%;
   height: 3.25rem;
   padding: 0 1rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-m);
+  border: 1px solid color-mix(in srgb, var(--cobalt) calc(var(--on) * 60%), var(--line-strong));
+  border-radius: calc(var(--r-m) * (1 - var(--on) * 0.5)) calc(var(--r-m) * (1 + var(--on) * 0.4));
+  corner-shape: round superellipse(calc(1 - var(--on)));
   background: var(--white);
+  transition: var(--morph);
   box-shadow: inset 0 1px 3px rgba(0, 50, 160, 0.07);
   font-size: 1.0625rem;
   font-weight: 520;
@@ -93,9 +96,10 @@
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0.75rem;
-  color: var(--ink-soft);
+  color: color-mix(in srgb, var(--ink) calc(var(--on) * 100%), var(--ink-soft));
   font-size: var(--text-s);
   cursor: pointer;
+  transition: color var(--t-base) ease;
 }
 
 .checkbox {
@@ -103,6 +107,8 @@
   height: 1.25rem;
   margin: 0.05rem 0 0;
   accent-color: var(--cobalt);
+  transform: scale(calc(1 + var(--on) * 0.18)) rotate(calc(var(--on) * -6deg));
+  transition: transform 520ms var(--ease-spring);
   cursor: pointer;
 }
 
@@ -126,6 +132,11 @@
 
 .rulesLink {
   justify-self: center;
+  text-underline-offset: calc(0.2em + var(--on) * 0.2em);
+  text-decoration-thickness: calc(1px + var(--on) * 1px);
+  transition:
+    text-underline-offset var(--t-slow) var(--ease-spring),
+    text-decoration-thickness var(--t-base) ease;
   font-size: var(--text-s);
   font-weight: 560;
 }
@@ -155,12 +166,13 @@
 }
 
 .step {
-  composes: acrylic from '../../styles/surfaces.module.css';
+  composes: acrylic facet from '../../styles/surfaces.module.css';
   display: flex;
   flex-direction: column;
   min-height: calc(16rem + var(--rise) * 2.75rem);
   padding: 1.375rem;
-  border-radius: var(--r-l);
+  --r: var(--r-l);
+  --cut: 1.9;
 }
 
 .stepItem {
@@ -175,6 +187,9 @@
   margin-top: auto;
   padding-top: 1.75rem;
   font-size: var(--text-l);
+  transform: translateX(calc(var(--on) * 4px)) scale(calc(1 + var(--on) * 0.07));
+  transform-origin: 0 100%;
+  transition: transform 520ms var(--ease-spring);
 }
 
 .stepRange {
@@ -186,7 +201,8 @@
 
 .stepSummary {
   margin-top: 0.75rem;
-  color: var(--ink-soft);
+  color: color-mix(in srgb, var(--ink) calc(var(--on) * 100%), var(--ink-soft));
+  transition: color var(--t-slow) ease;
   font-size: var(--text-s);
   line-height: 1.5;
 }
@@ -218,10 +234,16 @@
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid var(--line);
-  border-radius: var(--r-m);
-  background: var(--white);
-  color: var(--cobalt);
-  box-shadow: var(--specular), var(--shadow-1);
+  border-radius: calc(var(--r-m) + var(--on) * 2px);
+  corner-shape: superellipse(calc(1 - var(--on)));
+  background: color-mix(in srgb, var(--cobalt) calc(var(--on) * 100%), var(--white));
+  color: color-mix(in srgb, var(--white) calc(var(--on) * 100%), var(--cobalt));
+  box-shadow: var(--shadow-1);
+  transform: rotate(calc(var(--on) * -8deg)) scale(calc(1 + var(--on) * 0.1));
+  transition:
+    transform 520ms var(--ease-spring),
+    color var(--t-base) ease,
+    var(--morph);
 }
 
 .rule h3 {
@@ -230,20 +252,27 @@
   font-weight: 640;
   line-height: 1.35;
   letter-spacing: -0.01em;
+  color: color-mix(in srgb, var(--cobalt) calc(var(--on) * 100%), var(--ink));
+  transform: translateX(calc(var(--on) * 6px));
+  transition:
+    transform var(--t-slow) var(--ease-spring),
+    color var(--t-base) ease;
 }
 
 .rule p {
   max-width: 34rem;
   margin-top: 0.25rem;
-  color: var(--ink-soft);
+  color: color-mix(in srgb, var(--ink) calc(var(--on) * 100%), var(--ink-soft));
+  transition: color var(--t-slow) ease;
 }
 
 .check {
-  composes: acrylic from '../../styles/surfaces.module.css';
+  composes: acrylic facet from '../../styles/surfaces.module.css';
   position: sticky;
   top: 1.5rem;
   padding: 1.75rem;
-  border-radius: var(--r-xl);
+  --r: var(--r-xl);
+  --lift: 3px;
 }
 
 .check h3 {
@@ -268,6 +297,8 @@
 
 .checkItem svg {
   margin-top: 0.15rem;
+  transform: rotate(calc(var(--on) * -14deg)) scale(calc(1 + var(--on) * 0.24));
+  transition: transform 520ms var(--ease-spring);
 }
 
 .checkItem[data-status='ok'] svg {
@@ -288,8 +319,14 @@
   font-weight: 620;
 }
 
+.checkItem > div {
+  transform: translateX(calc(var(--on) * 5px));
+  transition: transform var(--t-slow) var(--ease-spring);
+}
+
 .checkItem span {
-  color: var(--ink-soft);
+  color: color-mix(in srgb, var(--ink) calc(var(--on) * 100%), var(--ink-soft));
+  transition: color var(--t-base) ease;
   font-size: var(--text-s);
 }
 

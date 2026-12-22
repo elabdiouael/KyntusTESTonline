@@ -52,6 +52,7 @@ export function Dialog({
       <m.div
         ref={panelRef}
         className={styles.panel}
+        data-morph=""
         role="alertdialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -63,7 +64,7 @@ export function Dialog({
         transition={{ type: 'spring', duration: 0.42, bounce: 0.16 }}
       >
         {illustration}
-        <h2 id={titleId} className={styles.title}>
+        <h2 id={titleId} className={styles.title} data-morph="text">
           {title}
         </h2>
         <div id={bodyId} className={styles.body}>

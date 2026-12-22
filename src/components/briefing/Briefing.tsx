@@ -4,10 +4,12 @@ import * as m from 'framer-motion/m';
 import { AppWindow, CircleStop, KeyboardOff, Maximize, TimerReset } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { SceneAnchor } from '@/components/scene/SceneAnchor';
+import { KineticText } from '@/components/ui/KineticText';
 import { SolidGlyph } from '@/components/ui/SolidGlyph';
 import { TiltCard } from '@/components/ui/TiltCard';
 import { Wordmark } from '@/components/ui/Wordmark';
 import { EXAM_CONFIG, TIERS } from '@/config/exam';
+import { useScrollMorph } from '@/hooks/useMorphInput';
 import type { EngageResult } from '@/hooks/useExamLockdown';
 import { StartForm } from './StartForm';
 import { SystemCheck } from './SystemCheck';
@@ -51,6 +53,7 @@ const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 export function Briefing({ initialName, onStart }: BriefingProps) {
   const system = useSystemStatus();
+  useScrollMorph();
 
   return (
     <m.main
@@ -69,11 +72,17 @@ export function Briefing({ initialName, onStart }: BriefingProps) {
           transition={{ duration: 0.7, ease: EASE_OUT }}
         >
           <h1 className={styles.title}>
-            <span>25 questions.</span>
-            <span>{EXAM_CONFIG.durationMinutes} minutes.</span>
-            <span>Un seul écran.</span>
+            <span>
+              <KineticText text="25 questions." />
+            </span>
+            <span>
+              <KineticText text={`${EXAM_CONFIG.durationMinutes} minutes.`} />
+            </span>
+            <span>
+              <KineticText text="Un seul écran." />
+            </span>
           </h1>
-          <p className={styles.lead}>
+          <p className={styles.lead} data-morph="text">
             20 questions d’algorithmique Java, de plus en plus dures, puis 5 questions de frontend.
             Quatre réponses proposées, une seule est juste.
           </p>
@@ -88,9 +97,9 @@ export function Briefing({ initialName, onStart }: BriefingProps) {
 
       <section className={styles.section} aria-labelledby="paliers">
         <h2 id="paliers" className={styles.sectionTitle}>
-          Cinq paliers de cinq questions
+          <KineticText text="Cinq paliers de cinq questions" />
         </h2>
-        <p className={styles.sectionLead}>
+        <p className={styles.sectionLead} data-morph="text">
           En Java, plus le solide a de faces, plus la question est difficile. Le frontend a le sien,
           l’icosaèdre. Vous pouvez répondre dans l’ordre de votre choix et revenir en arrière.
         </p>
@@ -100,7 +109,7 @@ export function Briefing({ initialName, onStart }: BriefingProps) {
             const rise = { '--rise': isFrontend ? 0 : index } as CSSProperties;
             return (
               <li key={tier.difficulty} className={isFrontend ? styles.stepFrontend : styles.stepItem}>
-                <TiltCard className={styles.step} style={rise}>
+                <TiltCard className={styles.step} style={rise} scrollMorph>
                   <SolidGlyph solid={tier.solid} size={isFrontend ? 76 : 60 + index * 18} />
                   <h3 className={styles.stepName}>{tier.difficulty}</h3>
                   <p className={styles.stepRange}>
@@ -121,11 +130,11 @@ export function Briefing({ initialName, onStart }: BriefingProps) {
       >
         <div>
           <h2 id="titre-regles" className={styles.sectionTitle}>
-            Ce que fait le mode verrouillé
+            <KineticText text="Ce que fait le mode verrouillé" />
           </h2>
           <ul className={styles.rules}>
             {RULES.map(({ icon: Icon, title, text }) => (
-              <li key={title} className={styles.rule}>
+              <li key={title} className={styles.rule} data-morph="" data-morph-scroll="">
                 <span className={styles.ruleIcon}>
                   <Icon size={20} aria-hidden="true" />
                 </span>

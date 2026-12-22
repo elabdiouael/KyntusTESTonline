@@ -9,6 +9,8 @@
   position: relative;
   width: 2.75rem;
   height: 2.75rem;
+  transform: scale(calc(1 + var(--on) * 0.12));
+  transition: transform 520ms var(--ease-spring);
 }
 
 .dial svg {
@@ -55,6 +57,8 @@
 }
 
 .digits span {
+  transform: scaleY(calc(1 + var(--on) * 0.16));
+  transition: transform 520ms var(--ease-spring);
   width: 0.66em;
   text-align: center;
 }

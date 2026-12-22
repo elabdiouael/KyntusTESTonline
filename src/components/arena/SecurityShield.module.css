@@ -4,7 +4,12 @@
   width: 4rem;
   height: 4rem;
   margin-bottom: 1.25rem;
-  border-radius: 20px;
+  border-radius: calc(20px + var(--on) * 2px);
+  corner-shape: superellipse(calc(1 - var(--on)));
+  transform: rotate(calc(var(--on) * -5deg));
+  transition:
+    transform 520ms var(--ease-spring),
+    var(--morph);
   background: linear-gradient(180deg, #f0504f, var(--crimson));
   color: var(--white);
   box-shadow:

@@ -20,6 +20,8 @@ export function TierRows({ scores, highlightedTier, onHighlightTier }: TierRowsP
           <li
             key={score.difficulty}
             className={styles.tierRow}
+            data-morph=""
+            data-morph-scroll=""
             data-active={highlightedTier === tierIndex || undefined}
             onPointerEnter={() => onHighlightTier(tierIndex)}
             onPointerLeave={() => onHighlightTier(null)}

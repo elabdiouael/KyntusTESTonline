@@ -15,10 +15,16 @@ export function Button({
   size = 'regular',
   type = 'button',
   className,
+  children,
   ...props
 }: ButtonProps) {
   const classes = [styles.button, styles[variant], size === 'large' && styles.large, className];
-  return <button type={type} className={classes.filter(Boolean).join(' ')} {...props} />;
+  return (
+    <button type={type} className={classes.filter(Boolean).join(' ')} data-morph="" {...props}>
+      <span className={styles.shine} aria-hidden="true" />
+      {children}
+    </button>
+  );
 }
 
 /** Appel à l'action principal : le bouton se penche vers le curseur qui approche. */

@@ -40,19 +40,34 @@
 }
 
 .badge {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.4375rem;
   height: 2rem;
   padding: 0 0.75rem 0 0.4375rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--cobalt) calc(var(--on) * 60%), var(--line-strong));
+  border-radius: 16px;
+  corner-shape: superellipse(calc(1 - var(--on)));
+  transform: scale(calc(1 + var(--on) * 0.04));
+  transition:
+    transform var(--t-slow) var(--ease-spring),
+    var(--morph);
   background: var(--white);
   color: var(--ink);
   font-weight: 620;
 }
 
+/* Zone de survol fixe, coins coupés compris. */
+.badge::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+}
+
+
 .prompt {
+  --tone: var(--ink);
   margin-top: 1rem;
   font-size: 1.25rem;
   font-stretch: 102%;

@@ -29,7 +29,7 @@ export const CountdownRing = memo(function CountdownRing({ endsAt, onExpire }: C
         : 'calm';
 
   return (
-    <div className={styles.timer} data-level={level} role="timer" aria-label="Temps restant">
+    <div className={styles.timer} data-morph="" data-level={level} role="timer" aria-label="Temps restant">
       <span className={styles.dial} aria-hidden="true">
         <svg viewBox="0 0 44 44" fill="none" strokeWidth="3.5" strokeLinecap="round">
           <circle className={styles.track} cx="22" cy="22" r={RADIUS} />

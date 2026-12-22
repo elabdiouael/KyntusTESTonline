@@ -27,19 +27,20 @@ export function TopBar({
     : 'Mode verrouillé actif, sans plein écran';
 
   return (
-    <header className={styles.bar}>
-      <div className={styles.candidate}>
+    <header className={styles.bar} data-morph="">
+      <div className={styles.candidate} data-morph="">
         <SolidGlyph solid="icosahedron" size={24} />
         <span>{candidate}</span>
       </div>
 
       <div className={styles.status}>
-        <span className={`${styles.pill} ${styles.locked}`} title={lockLabel}>
+        <span className={`${styles.pill} ${styles.locked}`} data-morph="" title={lockLabel}>
           <span className={styles.beacon} aria-hidden="true" />
           <span className={styles.lockedText}>{lockLabel}</span>
         </span>
         <span
           className={`${styles.pill} ${styles.violations}`}
+          data-morph=""
           data-count={violations > 0 ? 'some' : 'none'}
           role="status"
           aria-label={`${plural(violations, 'violation')} sur ${EXAM_CONFIG.maxViolations}`}

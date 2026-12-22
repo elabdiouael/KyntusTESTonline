@@ -4,6 +4,7 @@ import { Check, ChevronDown, Minus, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { CodeBlock } from '@/components/ui/CodeBlock';
+import { KineticText } from '@/components/ui/KineticText';
 import { RichText } from '@/components/ui/RichText';
 import { SolidGlyph } from '@/components/ui/SolidGlyph';
 import { TIER_BY_DIFFICULTY } from '@/config/exam';
@@ -38,7 +39,7 @@ function ReviewDetail({
     <div className={styles.detail}>
       {question.codeSnippet ? <CodeBlock snippet={question.codeSnippet} /> : null}
       <div>
-        <p className={styles.prompt}>
+        <p className={styles.prompt} data-morph="text">
           <RichText text={question.prompt} />
         </p>
         <ul className={styles.options}>
@@ -55,7 +56,7 @@ function ReviewDetail({
                 : null;
             const Icon = isCorrect ? Check : X;
             return (
-              <li key={option} className={styles.option} data-mark={mark}>
+              <li key={option} className={styles.option} data-morph="" data-mark={mark}>
                 <Icon size={18} strokeWidth={2.6} aria-hidden="true" />
                 <span>
                   <RichText text={option} />
@@ -70,7 +71,7 @@ function ReviewDetail({
         ) : null}
         <div className={styles.explanation}>
           <h4>Explication</h4>
-          <p>
+          <p data-morph="text">
             <RichText text={question.explanation} />
           </p>
         </div>
@@ -120,7 +121,9 @@ export function ReviewList({ answers }: { readonly answers: Answers }) {
   return (
     <section id="correction" className={styles.section} aria-labelledby="titre-correction">
       <div className={styles.head}>
-        <h2 id="titre-correction">Correction détaillée</h2>
+        <h2 id="titre-correction">
+          <KineticText text="Correction détaillée" />
+        </h2>
         <div className={styles.tools}>
           <div className={styles.filters} role="group" aria-label="Filtrer les questions">
             {filters.map(({ value, label }) => (
@@ -128,6 +131,7 @@ export function ReviewList({ answers }: { readonly answers: Answers }) {
                 key={value}
                 type="button"
                 className={styles.filter}
+                data-morph=""
                 aria-pressed={filter === value}
                 onClick={() => setFilter(value)}
               >
@@ -153,7 +157,8 @@ export function ReviewList({ answers }: { readonly answers: Answers }) {
             const Icon = OUTCOME_ICON[outcome];
             const tier = TIER_BY_DIFFICULTY[question.difficulty];
             return (
-              <li key={question.id} className={styles.item} data-open={open || undefined}>
+              <li key={question.id} data-morph="">
+                <div className={styles.item} data-open={open || undefined}>
                 <h3>
                   <button
                     type="button"
@@ -175,6 +180,7 @@ export function ReviewList({ answers }: { readonly answers: Answers }) {
                   </button>
                 </h3>
                 {open ? <ReviewDetail question={question} answer={answers[question.id]} /> : null}
+                </div>
               </li>
             );
           })}

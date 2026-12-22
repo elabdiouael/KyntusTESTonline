@@ -23,7 +23,7 @@ export function ProgressRail({ answers }: { readonly answers: Answers }) {
         const done = questions.filter((question) => answers[question.id] !== undefined).length;
         const ratio = { '--ratio': done / questions.length } as CSSProperties;
         return (
-          <div key={tier.difficulty} className={styles.segment}>
+          <div key={tier.difficulty} className={styles.segment} data-morph="">
             {done === questions.length ? <span className={styles.pulse} /> : null}
             <div className={styles.track}>
               <div className={styles.fill} style={ratio} />

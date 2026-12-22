@@ -69,13 +69,13 @@ export function QuestionPanel({ question, selected, direction, onAnswer }: Quest
           ) : null}
           <div className={styles.answerSide}>
             <div className={styles.meta}>
-              <span className={styles.badge}>
+              <span className={styles.badge} data-morph="">
                 <SolidGlyph solid={tier.solid} size={19} />
                 {question.difficulty}
               </span>
               Question {question.id} sur {TOTAL_QUESTIONS}
             </div>
-            <h1 id={`enonce-${question.id}`} className={styles.prompt}>
+            <h1 id={`enonce-${question.id}`} className={styles.prompt} data-morph="text">
               <RichText text={question.prompt} />
             </h1>
             <div

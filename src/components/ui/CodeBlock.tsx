@@ -26,7 +26,8 @@ export const CodeBlock = memo(function CodeBlock({ snippet, className }: CodeBlo
   const lines = highlight(snippet.code, snippet.language);
 
   return (
-    <figure className={className ? `${styles.frame} ${className}` : styles.frame}>
+    <figure className={className ? `${styles.frame} ${className}` : styles.frame} data-morph="">
+      <div className={styles.clip}>
       <figcaption className={styles.header}>
         <FileCode2 size={15} aria-hidden="true" />
         {snippet.filename}
@@ -36,7 +37,7 @@ export const CodeBlock = memo(function CodeBlock({ snippet, className }: CodeBlo
         <pre className={styles.pre}>
           <code>
             {lines.map((tokens, lineIndex) => (
-              <span key={lineIndex} className={styles.line}>
+              <span key={lineIndex} className={styles.line} data-morph="">
                 <span className={styles.number} aria-hidden="true">
                   {lineIndex + 1}
                 </span>
@@ -52,6 +53,7 @@ export const CodeBlock = memo(function CodeBlock({ snippet, className }: CodeBlo
             ))}
           </code>
         </pre>
+      </div>
       </div>
     </figure>
   );

@@ -9,7 +9,7 @@ interface TiltHandlers<T extends HTMLElement> {
 }
 
 /**
- * Inclinaison 3D et reflet qui suit le curseur. Les valeurs sont écrites dans des variables
+ * Inclinaison 3D et reflet qui suit le curseur ou le doigt. Les valeurs sont écrites dans des variables
  * CSS, une fois par image au plus : aucun rendu React pendant le mouvement.
  */
 export function useTilt<T extends HTMLElement>(maxDegrees = 6): TiltHandlers<T> {
@@ -18,17 +18,10 @@ export function useTilt<T extends HTMLElement>(maxDegrees = 6): TiltHandlers<T> 
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
-  const onPointerEnter = useCallback((event: PointerEvent<T>) => {
-    if (event.pointerType !== 'mouse') return;
-    rect.current = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.dataset.tilting = '';
-    event.currentTarget.style.setProperty('--lit', '1');
-  }, []);
-
   const onPointerMove = useCallback(
     (event: PointerEvent<T>) => {
       const box = rect.current;
-      if (!box || event.pointerType !== 'mouse') return;
+      if (!box) return;
       const element = event.currentTarget;
       const x = event.clientX - box.left;
       const y = event.clientY - box.top;
@@ -43,6 +36,14 @@ export function useTilt<T extends HTMLElement>(maxDegrees = 6): TiltHandlers<T> 
     },
     [maxDegrees],
   );
+
+  const onPointerEnter = useCallback((event: PointerEvent<T>) => {
+    rect.current = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.dataset.tilting = '';
+    event.currentTarget.style.setProperty('--lit', '1');
+    // Au doigt, il n'y a souvent aucun déplacement : la carte s'incline dès le contact.
+    onPointerMove(event);
+  }, [onPointerMove]);
 
   const onPointerLeave = useCallback((event: PointerEvent<T>) => {
     cancelAnimationFrame(frame.current);

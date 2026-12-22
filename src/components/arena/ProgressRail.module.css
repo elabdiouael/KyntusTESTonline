@@ -9,6 +9,14 @@
   height: 0.375rem;
   border-radius: 99px;
   background: var(--ice-deep);
+  transform: scaleY(calc(1 + var(--on) * 0.9));
+  transition: transform 520ms var(--ease-spring);
+}
+
+.segment::after {
+  content: '';
+  position: absolute;
+  inset: -0.4rem 0;
 }
 
 .track {

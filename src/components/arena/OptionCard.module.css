@@ -1,5 +1,7 @@
 .option {
-  composes: tilt from '../../styles/surfaces.module.css';
+  composes: facet tilt from '../../styles/surfaces.module.css';
+  --r: var(--r-l);
+  --lift: 2px;
   display: grid;
   grid-template-columns: 2.25rem 1fr 1.5rem;
   align-items: center;
@@ -7,10 +9,8 @@
   width: 100%;
   min-height: 4rem;
   padding: 0.8125rem 1rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-l);
+  border: 1px solid color-mix(in srgb, var(--cobalt) calc(var(--on) * 50%), var(--line-strong));
   background: linear-gradient(180deg, #ffffff, #fbfdff);
-  box-shadow: var(--specular), var(--shadow-1);
   text-align: left;
 }
 
@@ -20,6 +20,7 @@
   inset: -1px;
   border: 2px solid var(--cobalt);
   border-radius: inherit;
+  corner-shape: inherit;
   background: linear-gradient(180deg, rgba(0, 82, 255, 0.05), rgba(0, 82, 255, 0.1));
   box-shadow: 0 16px 34px -18px rgba(0, 82, 255, 0.6);
   opacity: 0;
@@ -43,8 +44,13 @@
   height: 2.25rem;
   border: 1px solid var(--line-strong);
   border-bottom-width: 3px;
-  border-radius: var(--r-s);
-  background: var(--mist);
+  border-radius: calc(var(--r-s) + var(--on) * 2px);
+  corner-shape: superellipse(calc(1 - var(--on)));
+  background: color-mix(in srgb, var(--ice-deep) calc(var(--on) * 100%), var(--mist));
+  transform: rotate(calc(var(--on) * -6deg)) scale(calc(1 + var(--on) * 0.08));
+  transition:
+    transform 520ms var(--ease-spring),
+    var(--morph);
   color: var(--ink-soft);
   font-size: 0.9375rem;
   font-weight: 660;
@@ -59,6 +65,8 @@
 .text {
   position: relative;
   min-width: 0;
+  transform: translateX(calc(var(--on) * 5px));
+  transition: transform var(--t-slow) var(--ease-spring);
   font-weight: 520;
   line-height: 1.5;
 }
@@ -90,7 +98,7 @@
     gap: 0.75rem;
     min-height: 3.5rem;
     padding: 0.625rem 0.75rem;
-    border-radius: var(--r-m);
+    --r: var(--r-m);
   }
   .key {
     width: 2rem;

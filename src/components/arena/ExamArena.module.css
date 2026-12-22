@@ -87,6 +87,8 @@
   border: 1px solid var(--line-strong);
   border-bottom-width: 2px;
   border-radius: 5px;
+  transform: translateY(calc(var(--on) * 2px)) scale(calc(1 + var(--on) * 0.12));
+  transition: transform var(--t-slow) var(--ease-spring);
   background: var(--white);
   color: var(--ink-soft);
   font-family: inherit;
@@ -156,6 +158,11 @@
   color: var(--ink-soft);
 }
 
+.drawerClose svg {
+  transform: rotate(calc(var(--on) * 90deg));
+  transition: transform 520ms var(--ease-spring);
+}
+
 @media (max-width: 1280px) {
   .hint {
     display: none;
@@ -193,5 +200,12 @@
   }
   .wide {
     display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .controls button {
+    gap: 0.375rem;
+    padding: 0 0.625rem;
   }
 }

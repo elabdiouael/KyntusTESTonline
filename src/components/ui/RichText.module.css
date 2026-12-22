@@ -1,9 +1,14 @@
 .code {
+  position: relative;
   padding: 0.12em 0.38em;
   border: 1px solid var(--line);
-  border-radius: var(--r-xs);
-  background: var(--ice);
-  color: #0a3cae;
+  border-radius: calc(var(--r-xs) + var(--on) * 3px);
+  corner-shape: superellipse(calc(1 - var(--on)));
+  background: color-mix(in srgb, var(--cobalt) calc(var(--on) * 100%), var(--ice));
+  color: color-mix(in srgb, var(--white) calc(var(--on) * 100%), #0a3cae);
+  transition:
+    var(--morph),
+    color var(--t-base) ease;
   font-family: var(--font-mono);
   font-size: 0.875em;
   font-weight: 500;
@@ -15,4 +20,11 @@
 
 .short {
   white-space: nowrap;
+}
+
+/* Zone de survol fixe, coins coupés compris (segments d'une seule ligne). */
+.short::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
 }

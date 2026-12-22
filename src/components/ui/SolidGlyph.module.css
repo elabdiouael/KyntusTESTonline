@@ -1,0 +1,15 @@
+/* Signature du site : au survol du parent, le solide se sépare en facettes. */
+.glyph {
+  overflow: visible;
+}
+
+.glyph polygon {
+  transform: translate(calc(var(--fx) * var(--on)), calc(var(--fy) * var(--on)));
+  transition: transform 620ms var(--ease-spring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph polygon {
+    transform: none;
+  }
+}

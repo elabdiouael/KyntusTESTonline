@@ -1,4 +1,5 @@
 import { ShieldAlert, ShieldCheck } from 'lucide-react';
+import { TiltCard } from '@/components/ui/TiltCard';
 import { EXAM_CONFIG } from '@/config/exam';
 import { INCIDENT_LABEL, formatDuration, formatTimeOfDay, plural } from '@/lib/format';
 import type { ExamSession } from '@/types/exam';
@@ -9,7 +10,12 @@ export function IntegrityReport({ session }: { readonly session: ExamSession }) 
   const clean = incidents.length === 0;
 
   return (
-    <section className={`${styles.card} ${styles.integrity}`} aria-labelledby="integrite">
+    <TiltCard
+      as="section"
+      maxDegrees={1.2}
+      className={`${styles.card} ${styles.integrity}`}
+      aria-labelledby="integrite"
+    >
       <div className={styles.verified}>
         <span className={styles.seal} data-tone={clean ? 'ok' : 'alert'} aria-hidden="true">
           {clean ? <ShieldCheck size={28} /> : <ShieldAlert size={28} />}
@@ -31,7 +37,7 @@ export function IntegrityReport({ session }: { readonly session: ExamSession }) 
       {clean ? null : (
         <ol className={styles.timeline}>
           {incidents.map((incident) => (
-            <li key={incident.id} className={styles.event}>
+            <li key={incident.id} className={styles.event} data-morph="" data-morph-scroll="">
               <time dateTime={new Date(incident.at).toISOString()}>
                 {formatTimeOfDay(incident.at)}
               </time>
@@ -48,7 +54,7 @@ export function IntegrityReport({ session }: { readonly session: ExamSession }) 
       )}
 
       {blockedInputs > 0 || !fullscreenEnforced ? (
-        <p className={styles.footnote}>
+        <p className={styles.footnote} data-morph="text">
           {fullscreenEnforced
             ? ''
             : 'Ce navigateur ne propose pas le plein écran : seuls les changements d’onglet et de fenêtre ont été surveillés. '}
@@ -57,6 +63,6 @@ export function IntegrityReport({ session }: { readonly session: ExamSession }) 
             : ''}
         </p>
       ) : null}
-    </section>
+    </TiltCard>
   );
 }

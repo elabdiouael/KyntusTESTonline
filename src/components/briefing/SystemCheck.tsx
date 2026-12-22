@@ -1,4 +1,5 @@
 import { CircleCheck, CircleDashed, TriangleAlert } from 'lucide-react';
+import { TiltCard } from '@/components/ui/TiltCard';
 import type { SystemStatus } from './useSystemStatus';
 import styles from './Briefing.module.css';
 
@@ -50,13 +51,13 @@ const STATUS_TEXT = { pending: 'en cours', ok: 'prêt', limited: 'limité' } as 
 
 export function SystemCheck({ system }: { readonly system: SystemStatus | null }) {
   return (
-    <aside className={styles.check} aria-labelledby="verification">
+    <TiltCard as="aside" className={styles.check} maxDegrees={2.5} aria-labelledby="verification">
       <h3 id="verification">Votre poste</h3>
       <ul className={styles.checkList}>
         {describe(system).map((item) => {
           const Icon = ICONS[item.status];
           return (
-            <li key={item.name} className={styles.checkItem} data-status={item.status}>
+            <li key={item.name} className={styles.checkItem} data-morph="" data-morph-scroll="" data-status={item.status}>
               <Icon size={20} aria-hidden="true" />
               <div>
                 <strong>
@@ -69,10 +70,10 @@ export function SystemCheck({ system }: { readonly system: SystemStatus | null }
           );
         })}
       </ul>
-      <p className={styles.privacy}>
+      <p className={styles.privacy} data-morph="text">
         Rien n’est envoyé sur un serveur. Votre nom, vos réponses et le journal des sorties restent
         dans ce navigateur.
       </p>
-    </aside>
+    </TiltCard>
   );
 }

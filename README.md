@@ -23,6 +23,8 @@ L'application s'ouvre sur <http://localhost:3000>.
 | `npm run start` | Sert la version compilée |
 | `npm run typecheck` | Vérifie les types TypeScript |
 
+Au survol, les surfaces se taillent en facettes. Tout part d'une variable CSS, `--on` (0 au repos, 1 au survol), posée par l'attribut `data-morph`. Au doigt, le contact et le passage au centre de l'écran la remplacent (`src/hooks/useMorphInput.ts`).
+
 Le plein écran et le verrouillage du clavier exigent une page servie en HTTPS (ou `localhost`).
 
 ## Régler le test

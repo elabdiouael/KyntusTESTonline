@@ -37,6 +37,7 @@ export function OptionCard({
       aria-checked={selected}
       tabIndex={tabbable ? 0 : -1}
       className={styles.option}
+      data-morph=""
       onClick={onSelect}
       onKeyDown={onKeyDown}
       {...tilt}

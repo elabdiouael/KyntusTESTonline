@@ -7,8 +7,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { SceneAnchor } from '@/components/scene/SceneAnchor';
 import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
+import { KineticText } from '@/components/ui/KineticText';
+import { TiltCard } from '@/components/ui/TiltCard';
 import { Wordmark } from '@/components/ui/Wordmark';
 import { EXAM_CONFIG } from '@/config/exam';
+import { useScrollMorph } from '@/hooks/useMorphInput';
 import { FINISH_LABEL, formatDate, formatDuration, plural } from '@/lib/format';
 import { describeScore, type ExamScore } from '@/lib/scoring';
 import type { ExamSession } from '@/types/exam';
@@ -29,6 +32,7 @@ interface ResultsProps {
 export function Results({ session, score, highlightedTier, onHighlightTier, onRetake }: ResultsProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [confirmingRetake, setConfirmingRetake] = useState(false);
+  useScrollMorph();
   const cancelRetake = useCallback(() => setConfirmingRetake(false), []);
 
   const startedAt = session.startedAt ?? 0;
@@ -58,16 +62,16 @@ export function Results({ session, score, highlightedTier, onHighlightTier, onRe
           </header>
           <div className={styles.summary}>
             <h1 id="titre-resultats" ref={headingRef} className={styles.name} tabIndex={-1}>
-              {session.candidate}, voici vos résultats
+              <KineticText text={`${session.candidate}, voici vos résultats`} />
             </h1>
-            <p className={styles.finish} data-reason={finishReason}>
+            <p className={styles.finish} data-morph="text" data-reason={finishReason}>
               {FINISH_LABEL[finishReason]}, le {formatDate(finishedAt)}
             </p>
-            <p className={styles.score}>
+            <p className={styles.score} data-morph="">
               <ScoreCounter value={score.correct} className={styles.scoreValue} />
               <span className={styles.scoreTotal}>sur {score.total}</span>
             </p>
-            <p className={styles.verdict}>
+            <p className={styles.verdict} data-morph="text">
               {score.percent} % de bonnes réponses. {describeScore(score.percent)}
             </p>
             <div className={styles.actions}>
@@ -87,7 +91,7 @@ export function Results({ session, score, highlightedTier, onHighlightTier, onRe
         </section>
 
         <div className={styles.analysis}>
-          <section className={`${styles.card} ${styles.java}`} aria-labelledby="score-java">
+          <TiltCard as="section" maxDegrees={2} className={`${styles.card} ${styles.java}`} aria-labelledby="score-java">
             <div className={styles.cardHead}>
               <h2 id="score-java">Algorithmique Java</h2>
               <p className={styles.cardFigure}>
@@ -100,10 +104,10 @@ export function Results({ session, score, highlightedTier, onHighlightTier, onRe
               highlightedTier={highlightedTier}
               onHighlightTier={onHighlightTier}
             />
-          </section>
+          </TiltCard>
 
           <div className={styles.side}>
-            <section className={styles.card} aria-labelledby="score-frontend">
+            <TiltCard as="section" maxDegrees={2} className={styles.card} aria-labelledby="score-frontend">
               <div className={styles.cardHead}>
                 <h2 id="score-frontend">Frontend</h2>
                 <p className={styles.cardFigure}>
@@ -116,19 +120,19 @@ export function Results({ session, score, highlightedTier, onHighlightTier, onRe
                 highlightedTier={highlightedTier}
                 onHighlightTier={onHighlightTier}
               />
-            </section>
-            <section className={styles.card} aria-labelledby="temps">
+            </TiltCard>
+            <TiltCard as="section" maxDegrees={2} className={styles.card} aria-labelledby="temps">
               <div className={styles.cardHead}>
                 <h2 id="temps">Temps passé</h2>
                 <p className={styles.cardFigure}>{formatDuration(elapsed)}</p>
               </div>
-              <p className={styles.cardText}>
+              <p className={styles.cardText} data-morph="text">
                 Sur {EXAM_CONFIG.durationMinutes} minutes disponibles.{' '}
                 {answered > 0
                   ? `${plural(answered, 'question traitée', 'questions traitées')}, ${formatDuration(elapsed / answered)} chacune en moyenne.`
                   : 'Aucune question répondue.'}
               </p>
-            </section>
+            </TiltCard>
           </div>
 
           <IntegrityReport session={session} />

@@ -8,6 +8,7 @@ export function RichText({ text }: { readonly text: string }) {
     index % 2 === 1 ? (
       <code
         key={index}
+        data-morph=""
         className={segment.length <= 22 ? `${styles.code} ${styles.short}` : styles.code}
       >
         {segment}

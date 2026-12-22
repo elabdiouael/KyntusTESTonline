@@ -181,14 +181,14 @@ export function ExamArena({
             </div>
             <p className={styles.hint} aria-hidden="true">
               <span>
-                <kbd>1</kbd> à <kbd>4</kbd> répondre
+                <kbd data-morph="">1</kbd> à <kbd data-morph="">4</kbd> répondre
               </span>
               <span>
-                <kbd>←</kbd>
-                <kbd>→</kbd> naviguer
+                <kbd data-morph="">←</kbd>
+                <kbd data-morph="">→</kbd> naviguer
               </span>
               <span>
-                <kbd>M</kbd> marquer
+                <kbd data-morph="">M</kbd> marquer
               </span>
             </p>
             <div className={styles.controlsEnd}>
@@ -230,6 +230,7 @@ export function ExamArena({
               <button
                 type="button"
                 className={styles.drawerClose}
+                data-morph=""
                 aria-label="Fermer le plan"
                 onClick={() => setMapOpen(false)}
               >

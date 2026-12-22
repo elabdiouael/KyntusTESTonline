@@ -1,12 +1,11 @@
 .bar {
-  composes: glass from '../../styles/surfaces.module.css';
+  composes: glass facet from '../../styles/surfaces.module.css';
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 1rem;
   padding: 0.625rem 0.75rem 0.625rem 1.125rem;
-  border-radius: var(--r-l);
-  box-shadow: var(--specular), var(--shadow-2);
+  --r: var(--r-l);
 }
 
 .candidate {
@@ -15,6 +14,8 @@
   gap: 0.625rem;
   min-width: 0;
   font-weight: 620;
+  color: color-mix(in srgb, var(--cobalt) calc(var(--on) * 100%), var(--ink));
+  transition: color var(--t-base) ease;
 }
 
 .candidate span {
@@ -30,18 +31,32 @@
 }
 
 .pill {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   height: 2rem;
   padding: 0 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 99px;
+  border: 1px solid color-mix(in srgb, currentcolor calc(var(--on) * 45%), var(--line));
+  border-radius: 16px;
+  corner-shape: superellipse(calc(1 - var(--on)));
+  transform: scale(calc(1 + var(--on) * 0.04));
+  transition:
+    transform var(--t-slow) var(--ease-spring),
+    var(--morph);
   background: var(--white);
   font-size: var(--text-xs);
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* Zone de survol fixe, coins coupés compris. */
+.pill::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+}
+
 
 .locked {
   color: var(--cobalt-deep);
@@ -84,6 +99,11 @@
   height: 0.4375rem;
   border-radius: 50%;
   background: var(--ice-deep);
+  transform: rotate(calc(var(--on) * 45deg)) scale(calc(1 + var(--on) * 0.2));
+  border-radius: calc(50% - var(--on) * 34%);
+  transition:
+    transform 520ms var(--ease-spring),
+    border-radius 420ms var(--ease-out);
 }
 
 .pips i[data-on] {

@@ -62,7 +62,7 @@ export function StartForm({ initialName, fullscreenAvailable, onStart }: StartFo
   };
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate>
+    <form className={styles.form} data-morph="" onSubmit={handleSubmit} noValidate>
       <div>
         <label className={styles.label} htmlFor={`${id}-name`}>
           Prénom et nom
@@ -71,6 +71,7 @@ export function StartForm({ initialName, fullscreenAvailable, onStart }: StartFo
           ref={nameRef}
           id={`${id}-name`}
           className={styles.input}
+          data-morph=""
           type="text"
           autoComplete="name"
           maxLength={60}
@@ -89,7 +90,7 @@ export function StartForm({ initialName, fullscreenAvailable, onStart }: StartFo
       </div>
 
       <div>
-        <label className={styles.consent}>
+        <label className={styles.consent} data-morph="">
           <input
             ref={consentRef}
             className={styles.checkbox}
@@ -115,7 +116,7 @@ export function StartForm({ initialName, fullscreenAvailable, onStart }: StartFo
       </MagneticButton>
       {startError ? <ErrorText id={`${id}-start-error`}>{startError}</ErrorText> : null}
 
-      <a className={styles.rulesLink} href="#regles">
+      <a className={styles.rulesLink} data-morph="" href="#regles">
         Lire les règles du mode verrouillé
       </a>
     </form>
