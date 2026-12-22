@@ -1,0 +1,9 @@
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: var(--text-l);
+  font-stretch: 116%;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}

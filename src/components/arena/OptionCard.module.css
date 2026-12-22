@@ -1,0 +1,102 @@
+.option {
+  composes: tilt from '../../styles/surfaces.module.css';
+  display: grid;
+  grid-template-columns: 2.25rem 1fr 1.5rem;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  min-height: 4rem;
+  padding: 0.8125rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-l);
+  background: linear-gradient(180deg, #ffffff, #fbfdff);
+  box-shadow: var(--specular), var(--shadow-1);
+  text-align: left;
+}
+
+/* Sélection : calques en fondu, sans animer ni couleur ni ombre. */
+.selection {
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--cobalt);
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(0, 82, 255, 0.05), rgba(0, 82, 255, 0.1));
+  box-shadow: 0 16px 34px -18px rgba(0, 82, 255, 0.6);
+  opacity: 0;
+  transform: scale(0.985);
+  transition:
+    opacity var(--t-fast) ease,
+    transform var(--t-base) var(--ease-spring);
+  pointer-events: none;
+}
+
+.option[aria-checked='true'] .selection {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.key {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 3px;
+  border-radius: var(--r-s);
+  background: var(--mist);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 660;
+}
+
+.option[aria-checked='true'] .key {
+  border-color: var(--cobalt-deep);
+  background: var(--cobalt);
+  color: var(--white);
+}
+
+.text {
+  position: relative;
+  min-width: 0;
+  font-weight: 520;
+  line-height: 1.5;
+}
+
+.check {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--cobalt);
+  color: var(--white);
+  opacity: 0;
+  transform: scale(0.4) rotate(-40deg);
+  transition:
+    opacity var(--t-fast) ease,
+    transform var(--t-slow) var(--ease-spring);
+}
+
+.option[aria-checked='true'] .check {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+@media (max-width: 640px) {
+  .option {
+    grid-template-columns: 2rem 1fr 1.25rem;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--r-m);
+  }
+  .key {
+    width: 2rem;
+    height: 2rem;
+  }
+  .text {
+    font-size: 0.9375rem;
+  }
+}

@@ -1,0 +1,360 @@
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 5rem;
+}
+
+/* ───────────── Premier écran ───────────── */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 2rem;
+  min-height: max(100svh, 46rem);
+  padding-top: 1.75rem;
+}
+
+.brand {
+  grid-column: 1 / -1;
+}
+
+.pitch {
+  align-self: center;
+  padding: 2.5rem 0 3.5rem;
+}
+
+.title {
+  font-size: var(--text-hero);
+  font-stretch: 122%;
+  font-weight: 660;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.title span {
+  display: block;
+}
+
+.lead {
+  max-width: 33rem;
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+  font-size: var(--text-l);
+}
+
+/* L'orbite déborde un peu de sa colonne : elle est plus grande que le cadre. */
+.anchor {
+  align-self: center;
+  width: calc(100% + 3 * var(--gutter) / 2);
+  height: min(82svh, 48rem);
+}
+
+/* ───────────── Formulaire de départ ───────────── */
+.form {
+  composes: glass from '../../styles/surfaces.module.css';
+  display: grid;
+  gap: 1.125rem;
+  max-width: 33rem;
+  margin-top: 2.25rem;
+  padding: 1.5rem;
+  border-radius: var(--r-xl);
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  height: 3.25rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--white);
+  box-shadow: inset 0 1px 3px rgba(0, 50, 160, 0.07);
+  font-size: 1.0625rem;
+  font-weight: 520;
+}
+
+.input:focus-visible {
+  outline-offset: 1px;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--crimson);
+}
+
+.consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  cursor: pointer;
+}
+
+.checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.05rem 0 0;
+  accent-color: var(--cobalt);
+  cursor: pointer;
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  color: var(--crimson-ink);
+  font-size: var(--text-s);
+  font-weight: 520;
+}
+
+.error svg {
+  margin-top: 0.17em;
+}
+
+.submit {
+  width: 100%;
+}
+
+.rulesLink {
+  justify-self: center;
+  font-size: var(--text-s);
+  font-weight: 560;
+}
+
+/* ───────────── Paliers en escalier ───────────── */
+.section {
+  padding-top: clamp(4rem, 8vw, 6.5rem);
+}
+
+.sectionTitle {
+  max-width: 24ch;
+  font-size: var(--text-2xl);
+}
+
+.sectionLead {
+  max-width: 38rem;
+  margin-top: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.stairs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 1.25rem minmax(0, 1fr);
+  align-items: end;
+  gap: 0.875rem;
+  margin-top: 2.5rem;
+}
+
+.step {
+  composes: acrylic from '../../styles/surfaces.module.css';
+  display: flex;
+  flex-direction: column;
+  min-height: calc(16rem + var(--rise) * 2.75rem);
+  padding: 1.375rem;
+  border-radius: var(--r-l);
+}
+
+.stepItem {
+  grid-column: span 1;
+}
+
+.stepFrontend {
+  grid-column: 6;
+}
+
+.stepName {
+  margin-top: auto;
+  padding-top: 1.75rem;
+  font-size: var(--text-l);
+}
+
+.stepRange {
+  margin-top: 0.125rem;
+  color: var(--cobalt-deep);
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.stepSummary {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  line-height: 1.5;
+}
+
+/* ───────────── Règles et vérification ───────────── */
+.lockdown {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  scroll-margin-top: 1rem;
+}
+
+.rules {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.rule {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: 1rem;
+}
+
+.ruleIcon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--white);
+  color: var(--cobalt);
+  box-shadow: var(--specular), var(--shadow-1);
+}
+
+.rule h3 {
+  font-size: var(--text-m);
+  font-stretch: 104%;
+  font-weight: 640;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.rule p {
+  max-width: 34rem;
+  margin-top: 0.25rem;
+  color: var(--ink-soft);
+}
+
+.check {
+  composes: acrylic from '../../styles/surfaces.module.css';
+  position: sticky;
+  top: 1.5rem;
+  padding: 1.75rem;
+  border-radius: var(--r-xl);
+}
+
+.check h3 {
+  font-size: var(--text-xl);
+}
+
+.checkList {
+  display: grid;
+  margin-top: 1rem;
+}
+
+.checkItem {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+  gap: 0.75rem;
+  padding: 0.875rem 0;
+}
+
+.checkItem + .checkItem {
+  border-top: 1px solid var(--line);
+}
+
+.checkItem svg {
+  margin-top: 0.15rem;
+}
+
+.checkItem[data-status='ok'] svg {
+  color: var(--emerald);
+}
+
+.checkItem[data-status='limited'] svg {
+  color: var(--amber);
+}
+
+.checkItem[data-status='pending'] svg {
+  color: var(--ink-faint);
+}
+
+.checkItem strong {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 620;
+}
+
+.checkItem span {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+
+.privacy {
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+
+/* ───────────── Adaptation ───────────── */
+@media (max-width: 1080px) {
+  .stairs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .stepItem {
+    grid-column: span 2;
+  }
+  .stepItem:nth-child(4),
+  .stepFrontend {
+    grid-column: span 3;
+  }
+  .step {
+    min-height: 15rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    min-height: 0;
+  }
+  .anchor {
+    grid-row: 2;
+    width: 100%;
+    height: min(38svh, 19rem);
+    margin-top: 0.5rem;
+  }
+  .pitch {
+    padding: 1rem 0 0;
+  }
+  .lockdown {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .check {
+    position: relative;
+    top: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .stairs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stepItem,
+  .stepItem:nth-child(4),
+  .stepFrontend {
+    grid-column: 1;
+  }
+  .step {
+    min-height: 0;
+  }
+  .form {
+    padding: 1.25rem;
+  }
+}

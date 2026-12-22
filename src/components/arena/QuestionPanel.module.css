@@ -1,0 +1,99 @@
+.stage {
+  position: relative;
+  min-height: 0;
+  height: 100%;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  height: 100%;
+  transform-origin: center;
+}
+
+.code {
+  align-self: start;
+  max-height: 100%;
+}
+
+.answerSide {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  /* Laisse la place aux reflets et aux ombres des cartes inclinées. */
+  margin: -0.5rem;
+  padding: 0.5rem 0.5rem 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ice-deep) transparent;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  font-weight: 560;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  height: 2rem;
+  padding: 0 0.75rem 0 0.4375rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 620;
+}
+
+.prompt {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  font-stretch: 102%;
+  font-weight: 580;
+  line-height: 1.42;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+.prompt:focus-visible {
+  outline: none;
+}
+
+.options {
+  display: grid;
+  gap: 0.6875rem;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 1180px) {
+  .panel {
+    display: block;
+    margin: 0 -0.5rem;
+    padding: 0 0.5rem 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .answerSide {
+    margin: 0;
+    padding: 0 0 1rem;
+    overflow: visible;
+  }
+  .code {
+    max-height: none;
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .prompt {
+    margin-top: 0.75rem;
+    font-size: 1.0625rem;
+  }
+}

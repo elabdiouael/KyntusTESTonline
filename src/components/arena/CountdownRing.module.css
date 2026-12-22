@@ -1,0 +1,112 @@
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ink);
+}
+
+.dial {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.dial svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.track {
+  stroke: var(--ice-deep);
+}
+
+.arc {
+  stroke: var(--cobalt);
+}
+
+/* Aiguille des secondes : une rotation pure, prise en charge par le GPU. */
+.hand {
+  position: absolute;
+  inset: 0;
+  animation: sweep 60s linear infinite;
+}
+
+.hand::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  background: var(--cobalt);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.digits {
+  display: inline-flex;
+  font-size: 1.375rem;
+  font-stretch: 108%;
+  font-weight: 660;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.digits span {
+  width: 0.66em;
+  text-align: center;
+}
+
+.digits span[data-colon] {
+  width: 0.32em;
+}
+
+.timer[data-level='warning'] {
+  color: var(--amber-ink);
+}
+.timer[data-level='warning'] .arc {
+  stroke: var(--amber);
+}
+.timer[data-level='warning'] .hand::before {
+  background: var(--amber);
+}
+
+.timer[data-level='critical'] {
+  color: var(--crimson-ink);
+}
+.timer[data-level='critical'] .arc {
+  stroke: var(--crimson);
+}
+.timer[data-level='critical'] .hand::before {
+  background: var(--crimson);
+}
+.timer[data-level='critical'] .digits {
+  animation: heartbeat 1s var(--ease-out) infinite;
+}
+
+@keyframes sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heartbeat {
+  0% {
+    transform: scale(1.07);
+  }
+  60%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 720px) {
+  .dial {
+    display: none;
+  }
+  .digits {
+    font-size: 1.1875rem;
+  }
+}

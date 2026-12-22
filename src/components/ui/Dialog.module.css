@@ -1,0 +1,63 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+.veil {
+  position: fixed;
+  inset: 0;
+  background: rgba(226, 236, 255, 0.72);
+}
+
+/* Le bouclier ne laisse rien lire de ce qu'il protège. */
+.shield {
+  z-index: 80;
+}
+
+.shield .veil {
+  background: rgba(238, 244, 255, 0.86);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.panel {
+  composes: acrylic from '../../styles/surfaces.module.css';
+  position: relative;
+  width: min(100%, 30rem);
+  padding: 2rem;
+  border-radius: var(--r-xl);
+  box-shadow: var(--specular), var(--shadow-3);
+}
+
+.title {
+  font-size: var(--text-xl);
+}
+
+.body {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 1.5rem;
+  }
+  .actions > * {
+    flex: 1 1 100%;
+  }
+}
