@@ -81,6 +81,16 @@
   letter-spacing: -0.02em;
 }
 
+.headingActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.manualNote {
+  margin-top: 1.25rem;
+}
+
 /* ───────────── Connexion et mise en route ───────────── */
 .center {
   display: grid;
@@ -282,6 +292,37 @@
 
 .status[data-status='running'] {
   color: var(--cobalt-deep);
+}
+
+.status[data-status='manual'] {
+  color: var(--ink-soft);
+}
+
+.tierFields {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tierFields legend {
+  margin-bottom: 0.625rem;
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.tierField {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 4.5rem auto;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 560;
+}
+
+.tierField small {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
 }
 
 .score {

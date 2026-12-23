@@ -1,6 +1,8 @@
 import 'server-only';
+import { createHash } from 'node:crypto';
+import { TIERS } from '@/config/exam';
 import { QUESTIONS } from '@/data/questions';
-import { computeScore } from '@/lib/scoring';
+import { computeScore, scoreFromTiers } from '@/lib/scoring';
 import type { Attempt, AttemptStatus, AttemptSummary } from '@/types/attempt';
 import type { FinishReason, Incident, IncidentKind, OptionIndex } from '@/types/exam';
 import { getStore } from './store';
@@ -93,6 +95,46 @@ export async function saveAttempt(fields: Fields, client: string): Promise<SaveR
   return 'saved';
 }
 
+export interface ManualResult {
+  readonly candidate: string;
+  readonly finishedAt: number;
+  readonly tiers: readonly number[];
+}
+
+export function parseManualResult(value: ManualResult): ManualResult | null {
+  const candidate = value.candidate.trim();
+  if (candidate.length < 2 || candidate.length > 60 || !isTime(value.finishedAt)) return null;
+  const { tiers } = scoreFromTiers([]);
+  if (value.tiers.length !== TIERS.length) return null;
+  if (!tiers.every((tier, index) => isIndex(value.tiers[index], tier.total + 1))) return null;
+  return { ...value, candidate };
+}
+
+/** Enregistre un résultat recopié. Le même résultat envoyé deux fois ne crée qu'une ligne. */
+export async function saveManualResult(result: ManualResult): Promise<string> {
+  const digest = createHash('sha256').update(JSON.stringify(result)).digest('hex');
+  const id = `manuel-${digest.slice(0, 24)}`;
+  await getStore().writeAttempt({
+    id,
+    stage: 'results',
+    candidate: result.candidate,
+    startedAt: result.finishedAt,
+    endsAt: result.finishedAt,
+    finishedAt: result.finishedAt,
+    finishReason: 'submitted',
+    currentIndex: 0,
+    answers: {},
+    flagged: [],
+    incidents: [],
+    blockedInputs: 0,
+    fullscreenEnforced: true,
+    createdAt: result.finishedAt,
+    updatedAt: Date.now(),
+    manualTiers: result.tiers,
+  });
+  return id;
+}
+
 export async function getAttempt(id: string): Promise<Attempt | null> {
   return ID.test(id) ? getStore().readAttempt(id) : null;
 }
@@ -109,7 +151,8 @@ export function getStatus(attempt: Attempt): AttemptStatus {
 
 function summarize(attempt: Attempt): AttemptSummary {
   // La note vient des réponses, jamais d'un score annoncé par le navigateur.
-  const score = computeScore(attempt.answers);
+  const { manualTiers } = attempt;
+  const score = manualTiers ? scoreFromTiers(manualTiers) : computeScore(attempt.answers);
   return {
     id: attempt.id,
     candidate: attempt.candidate,
@@ -122,6 +165,7 @@ function summarize(attempt: Attempt): AttemptSummary {
     tiers: score.tiers.map(({ difficulty, correct, total }) => ({ difficulty, correct, total })),
     violations: attempt.incidents.length,
     durationMs: attempt.finishedAt === null ? null : attempt.finishedAt - attempt.startedAt,
+    manual: manualTiers !== undefined,
   };
 }
 

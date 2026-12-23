@@ -15,7 +15,7 @@ import { TiltCard } from '@/components/ui/TiltCard';
 import { EXAM_CONFIG } from '@/config/exam';
 import { useMounted } from '@/hooks/useMounted';
 import { formatDate, formatDuration } from '@/lib/format';
-import { computeScore } from '@/lib/scoring';
+import { computeScore, scoreFromTiers } from '@/lib/scoring';
 import type { Attempt, AttemptStatus } from '@/types/attempt';
 import results from '@/components/results/Results.module.css';
 import styles from './Admin.module.css';
@@ -32,7 +32,12 @@ export function AttemptDetail({ attempt, status }: AttemptDetailProps) {
   const [confirming, setConfirming] = useState(false);
   const [deleting, startDelete] = useTransition();
   const cancel = useCallback(() => setConfirming(false), []);
-  const score = useMemo(() => computeScore(attempt.answers), [attempt.answers]);
+  const { answers, manualTiers } = attempt;
+  const manual = manualTiers !== undefined;
+  const score = useMemo(
+    () => (manualTiers ? scoreFromTiers(manualTiers) : computeScore(answers)),
+    [answers, manualTiers],
+  );
   const answered = score.total - score.unanswered;
 
   return (
@@ -55,8 +60,8 @@ export function AttemptDetail({ attempt, status }: AttemptDetailProps) {
               <KineticText text={attempt.candidate} />
             </h1>
             <p className={styles.lead}>
-              {statusLabel({ status, finishReason: attempt.finishReason })}
-              {mounted ? `, commencé le ${formatDate(attempt.createdAt)}` : ''}
+              {statusLabel({ status, finishReason: attempt.finishReason, manual })}
+              {mounted ? `, ${manual ? 'test terminé' : 'commencé'} le ${formatDate(attempt.createdAt)}` : ''}
             </p>
           </div>
           <p className={styles.total} data-morph="">
@@ -104,21 +109,32 @@ export function AttemptDetail({ attempt, status }: AttemptDetailProps) {
               <div className={results.cardHead}>
                 <h2 id="temps">Temps passé</h2>
                 <p className={results.cardFigure}>
-                  {attempt.finishedAt === null
-                    ? 'Non terminé'
-                    : formatDuration(attempt.finishedAt - attempt.startedAt)}
+                  {manual
+                    ? 'Inconnu'
+                    : attempt.finishedAt === null
+                      ? 'Non terminé'
+                      : formatDuration(attempt.finishedAt - attempt.startedAt)}
                 </p>
               </div>
               <p className={results.cardText} data-morph="text">
-                {answered} réponses sur {score.total}, en {EXAM_CONFIG.durationMinutes} minutes au plus.
+                {manual
+                  ? 'Le temps passé n’a pas été recopié.'
+                  : `${answered} réponses sur ${score.total}, en ${EXAM_CONFIG.durationMinutes} minutes au plus.`}
               </p>
             </TiltCard>
           </div>
           {/* Les heures dépendent du fuseau du lecteur : affichées une fois dans son navigateur. */}
-          {mounted ? <IntegrityReport session={attempt} /> : null}
+          {mounted && !manual ? <IntegrityReport session={attempt} /> : null}
         </div>
 
-        <ReviewList answers={attempt.answers} viewer="recruiter" />
+        {manual ? (
+          <p className={`${styles.empty} ${styles.manualNote}`}>
+            Ce résultat a été saisi à la main. Le détail des réponses et les violations ne sont pas
+            connus.
+          </p>
+        ) : (
+          <ReviewList answers={answers} viewer="recruiter" />
+        )}
       </main>
 
       <AnimatePresence>
@@ -143,8 +159,9 @@ export function AttemptDetail({ attempt, status }: AttemptDetailProps) {
             }
           >
             <p>
-              Les réponses de {attempt.candidate} et son rapport d’intégrité seront effacés
-              définitivement.
+              {manual
+                ? `Le résultat saisi pour ${attempt.candidate} sera effacé définitivement.`
+                : `Les réponses de ${attempt.candidate} et son rapport d’intégrité seront effacés définitivement.`}
             </p>
           </Dialog>
         ) : null}

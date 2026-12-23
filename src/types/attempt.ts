@@ -9,6 +9,8 @@ export interface Attempt extends ExamSession {
   /** Heures du serveur : l'horloge du candidat peut être fausse. */
   readonly createdAt: number;
   readonly updatedAt: number;
+  /** Résultat recopié par le recruteur : bonnes réponses par palier, sans le détail. */
+  readonly manualTiers?: readonly number[];
 }
 
 export type AttemptStatus = 'finished' | 'running' | 'abandoned';
@@ -26,4 +28,5 @@ export interface AttemptSummary {
   readonly tiers: readonly { readonly difficulty: string; readonly correct: number; readonly total: number }[];
   readonly violations: number;
   readonly durationMs: number | null;
+  readonly manual: boolean;
 }

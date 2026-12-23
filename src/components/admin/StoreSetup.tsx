@@ -12,7 +12,7 @@ export function StoreSetup() {
         </p>
         <ol className={styles.steps}>
           <li>Dans Vercel, ouvrez le projet, puis l’onglet Storage.</li>
-          <li>Reliez votre base Neon à ce projet (Connect Project).</li>
+          <li>Reliez une base Neon ou Prisma Postgres à ce projet (Connect).</li>
           <li>Dans Deployments, relancez le dernier déploiement (Redeploy).</li>
         </ol>
       </div>

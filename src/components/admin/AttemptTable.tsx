@@ -1,6 +1,6 @@
 'use client';
 
-import { LogOut, RefreshCw, Search } from 'lucide-react';
+import { LogOut, Plus, RefreshCw, Search } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, useTransition } from 'react';
@@ -67,10 +67,16 @@ export function AttemptTable({ attempts }: { readonly attempts: readonly Attempt
           </h1>
           <p className={styles.lead}>{describe(attempts)}</p>
         </div>
-        <Button onClick={() => startRefresh(() => router.refresh())} aria-busy={refreshing}>
-          <RefreshCw size={17} aria-hidden="true" className={refreshing ? styles.spin : undefined} />
-          Actualiser
-        </Button>
+        <div className={styles.headingActions}>
+          <Button onClick={() => router.push('/admin/ajouter')}>
+            <Plus size={17} aria-hidden="true" />
+            Ajouter un résultat
+          </Button>
+          <Button onClick={() => startRefresh(() => router.refresh())} aria-busy={refreshing}>
+            <RefreshCw size={17} aria-hidden="true" className={refreshing ? styles.spin : undefined} />
+            Actualiser
+          </Button>
+        </div>
       </div>
 
       {attempts.length === 0 ? (
@@ -130,8 +136,11 @@ export function AttemptTable({ attempts }: { readonly attempts: readonly Attempt
                       <span className={styles.meta}>
                         {mounted ? formatDate(attempt.createdAt) : '\u00a0'}
                       </span>
-                      {attempt.finishReason === 'submitted' ? null : (
-                        <span className={styles.status} data-status={attempt.status}>
+                      {attempt.finishReason === 'submitted' && !attempt.manual ? null : (
+                        <span
+                          className={styles.status}
+                          data-status={attempt.manual ? 'manual' : attempt.status}
+                        >
                           {statusLabel(attempt)}
                         </span>
                       )}
@@ -152,12 +161,14 @@ export function AttemptTable({ attempts }: { readonly attempts: readonly Attempt
                       </ul>
                     </td>
                     <td data-label="Violations" data-alert={attempt.violations > 0 || undefined}>
-                      {attempt.violations}
+                      {attempt.manual ? 'Inconnues' : attempt.violations}
                     </td>
                     <td data-label="Durée">
-                      {attempt.durationMs === null
-                        ? `${attempt.answered} réponses`
-                        : formatDuration(attempt.durationMs)}
+                      {attempt.manual
+                        ? 'Inconnue'
+                        : attempt.durationMs === null
+                          ? `${attempt.answered} réponses`
+                          : formatDuration(attempt.durationMs)}
                     </td>
                   </tr>
                 ))}

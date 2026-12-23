@@ -31,9 +31,11 @@ Le plein écran et le verrouillage du clavier exigent une page servie en HTTPS (
 
 `/admin` liste les candidats avec leur score, leur durée et leurs violations, puis montre chaque réponse. L'identifiant est `admin` ; le mot de passe initial n'est pas dans le dépôt, seule son empreinte y est. Pour en choisir un autre, définissez `ADMIN_PASSWORD` (et `ADMIN_USERNAME` si besoin) dans Vercel, puis redéployez.
 
-Les tests sont enregistrés dans PostgreSQL. Sur Vercel, reliez une base Neon au projet : elle fournit `DATABASE_URL`, et les tables se créent seules. En local, sans cette variable, tout va dans `.data/store.json`.
+Les tests sont enregistrés dans PostgreSQL. Sur Vercel, reliez une base Neon ou Prisma Postgres au projet : elle fournit `DATABASE_URL`, et les tables se créent seules dans le schéma `kyntus`, à l'écart de celles d'un autre projet. En local, sans cette variable, tout va dans `.data/store.json`.
 
 Le navigateur du candidat envoie l'avancement pendant le test, puis le résultat final. Un test terminé ne peut plus être modifié. La note est calculée par le serveur à partir des réponses.
+
+Si un test n'a pas pu être transmis, « Ajouter un résultat » permet de recopier le score par palier. Ces lignes portent la mention « Résultat saisi à la main ».
 
 ## Régler le test
 

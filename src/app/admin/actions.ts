@@ -2,7 +2,8 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { deleteAttempt } from '@/lib/server/attempts';
+import { TIERS } from '@/config/exam';
+import { deleteAttempt, parseManualResult, saveManualResult } from '@/lib/server/attempts';
 import { login, logout, requireAdmin, type LoginResult } from '@/lib/server/auth';
 
 export interface LoginState {
@@ -42,4 +43,34 @@ export async function deleteAttemptAction(id: string): Promise<void> {
   await deleteAttempt(String(id));
   revalidatePath('/admin');
   redirect('/admin');
+}
+
+export interface ManualState {
+  readonly error: string | null;
+}
+
+export async function addManualAction(_previous: ManualState, form: FormData): Promise<ManualState> {
+  await requireAdmin();
+  // Une case vide vaudrait 0 : elle est refusée plutôt que comptée comme une mauvaise note.
+  const read = (name: string) => {
+    const text = String(form.get(name) ?? '').trim();
+    return text === '' ? Number.NaN : Number(text);
+  };
+  const result = parseManualResult({
+    candidate: String(form.get('candidate') ?? ''),
+    finishedAt: read('finishedAt'),
+    tiers: TIERS.map((_, index) => read(`tier-${index}`)),
+  });
+  if (!result) {
+    return { error: 'Vérifiez le nom, la date et les cinq scores (de 0 à 5).' };
+  }
+  let id: string;
+  try {
+    id = await saveManualResult(result);
+  } catch (error) {
+    console.error('Enregistrement impossible', error);
+    return { error: 'La base de données ne répond pas. Réessayez dans un instant.' };
+  }
+  revalidatePath('/admin');
+  redirect(`/admin/${id}`);
 }

@@ -26,19 +26,25 @@ export class StoreNotConfiguredError extends Error {
 // Le verrou évite que deux fonctions démarrées ensemble créent les tables en même temps.
 const SCHEMA = `
   SELECT pg_advisory_xact_lock(724501);
-  CREATE TABLE IF NOT EXISTS kyntus_attempts (
+  CREATE SCHEMA IF NOT EXISTS kyntus;
+  ALTER TABLE IF EXISTS public.kyntus_attempts SET SCHEMA kyntus;
+  ALTER TABLE IF EXISTS public.kyntus_keys SET SCHEMA kyntus;
+  CREATE TABLE IF NOT EXISTS kyntus.kyntus_attempts (
     id text PRIMARY KEY,
     data jsonb NOT NULL,
     updated_at timestamptz NOT NULL DEFAULT now()
   );
-  CREATE TABLE IF NOT EXISTS kyntus_keys (
+  CREATE TABLE IF NOT EXISTS kyntus.kyntus_keys (
     key text PRIMARY KEY,
     value text NOT NULL,
     expires_at timestamptz NOT NULL
   );
 `;
 
-/** Neon, ou tout autre PostgreSQL. Les tables sont créées à la première utilisation. */
+/**
+ * Neon, Prisma Postgres ou tout autre PostgreSQL. Les tables sont créées à la première
+ * utilisation, dans leur propre schéma : la base peut déjà servir à un autre projet.
+ */
 function createPostgresStore(connectionString: string): Store {
   const pool = new Pool({
     connectionString,
@@ -63,37 +69,37 @@ function createPostgresStore(connectionString: string): Store {
 
   return {
     readAttempt: async (id) =>
-      (await query<AttemptRow>('SELECT data FROM kyntus_attempts WHERE id = $1', [id]))[0]?.data ?? null,
+      (await query<AttemptRow>('SELECT data FROM kyntus.kyntus_attempts WHERE id = $1', [id]))[0]?.data ?? null,
     writeAttempt: async (attempt) => {
       await query(
-        `INSERT INTO kyntus_attempts (id, data) VALUES ($1, $2)
+        `INSERT INTO kyntus.kyntus_attempts (id, data) VALUES ($1, $2)
          ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = now()
          WHERE kyntus_attempts.data->>'stage' <> 'results'`,
         [attempt.id, JSON.stringify(attempt)],
       );
     },
     removeAttempt: async (id) => {
-      await query('DELETE FROM kyntus_attempts WHERE id = $1', [id]);
+      await query('DELETE FROM kyntus.kyntus_attempts WHERE id = $1', [id]);
     },
     allAttempts: async () =>
-      (await query<AttemptRow>('SELECT data FROM kyntus_attempts')).map((row) => row.data),
+      (await query<AttemptRow>('SELECT data FROM kyntus.kyntus_attempts')).map((row) => row.data),
     setWithExpiry: async (key, value, seconds) => {
-      await query('DELETE FROM kyntus_keys WHERE expires_at < now()');
+      await query('DELETE FROM kyntus.kyntus_keys WHERE expires_at < now()');
       await query(
-        `INSERT INTO kyntus_keys (key, value, expires_at)
+        `INSERT INTO kyntus.kyntus_keys (key, value, expires_at)
          VALUES ($1, $2, now() + make_interval(secs => $3))
          ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, expires_at = EXCLUDED.expires_at`,
         [key, value, seconds],
       );
     },
     exists: async (key) =>
-      (await query('SELECT 1 FROM kyntus_keys WHERE key = $1 AND expires_at > now()', [key])).length > 0,
+      (await query('SELECT 1 FROM kyntus.kyntus_keys WHERE key = $1 AND expires_at > now()', [key])).length > 0,
     del: async (key) => {
-      await query('DELETE FROM kyntus_keys WHERE key = $1', [key]);
+      await query('DELETE FROM kyntus.kyntus_keys WHERE key = $1', [key]);
     },
     countInWindow: async (key, seconds) => {
       const rows = await query<{ value: string }>(
-        `INSERT INTO kyntus_keys AS k (key, value, expires_at)
+        `INSERT INTO kyntus.kyntus_keys AS k (key, value, expires_at)
          VALUES ($1, '1', now() + make_interval(secs => $2))
          ON CONFLICT (key) DO UPDATE SET
            value = CASE WHEN k.expires_at > now() THEN (k.value::int + 1)::text ELSE '1' END,
@@ -177,12 +183,16 @@ function createFileStore(file: string): Store {
 // Next peut charger ce module dans plusieurs paquets : la file d'attente doit rester unique.
 const shared = globalThis as typeof globalThis & { __kyntusStore?: Store };
 
-/** Neon écrit DATABASE_URL, ou un nom préfixé si un préfixe a été choisi dans Vercel. */
+/**
+ * Vercel écrit DATABASE_URL ou POSTGRES_URL, avec un préfixe si on en a choisi un. Prisma ajoute
+ * des adresses `prisma+postgres://` réservées à son propre client : elles sont ignorées.
+ */
 function findConnectionString(): string | undefined {
   const { env } = process;
-  if (env.DATABASE_URL || env.POSTGRES_URL) return env.DATABASE_URL || env.POSTGRES_URL;
-  const name = Object.keys(env).find((key) => /_(DATABASE|POSTGRES)_URL$/.test(key) && env[key]);
-  return name ? env[name] : undefined;
+  const prefixed = Object.keys(env).filter((key) => /_(DATABASE|POSTGRES)_URL$/.test(key));
+  return ['DATABASE_URL', 'POSTGRES_URL', ...prefixed.sort()]
+    .map((key) => env[key])
+    .find((value) => value !== undefined && /^postgres(ql)?:\/\//.test(value));
 }
 
 export function getStore(): Store {

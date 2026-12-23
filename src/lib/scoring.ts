@@ -29,18 +29,34 @@ export function getOutcome(question: Question, answers: Answers): QuestionOutcom
 }
 
 export function computeScore(answers: Answers): ExamScore {
-  const tiers = TIERS.map((tier): TierScore => {
-    const outcomes = QUESTIONS.filter((q) => q.difficulty === tier.difficulty).map((q) =>
-      getOutcome(q, answers),
-    );
-    return {
-      difficulty: tier.difficulty,
-      correct: outcomes.filter((outcome) => outcome === 'correct').length,
-      total: outcomes.length,
-      outcomes,
-    };
-  });
+  return summarizeTiers(
+    TIERS.map((tier): TierScore => {
+      const outcomes = QUESTIONS.filter((q) => q.difficulty === tier.difficulty).map((q) =>
+        getOutcome(q, answers),
+      );
+      return {
+        difficulty: tier.difficulty,
+        correct: outcomes.filter((outcome) => outcome === 'correct').length,
+        total: outcomes.length,
+        outcomes,
+      };
+    }),
+  );
+}
 
+/** Score recopié à la main : on sait combien, pas lesquelles. `outcomes` reste donc vide. */
+export function scoreFromTiers(correct: readonly number[]): ExamScore {
+  return summarizeTiers(
+    TIERS.map((tier, index) => ({
+      difficulty: tier.difficulty,
+      correct: correct[index] ?? 0,
+      total: QUESTIONS.filter((q) => q.difficulty === tier.difficulty).length,
+      outcomes: [],
+    })),
+  );
+}
+
+function summarizeTiers(tiers: readonly TierScore[]): ExamScore {
   const sum = (list: readonly TierScore[]) => ({
     correct: list.reduce((acc, tier) => acc + tier.correct, 0),
     total: list.reduce((acc, tier) => acc + tier.total, 0),
