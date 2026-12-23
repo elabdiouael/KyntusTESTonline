@@ -10,3 +10,4 @@ npm-debug.log*
 !.env.example
 .vercel
 .DS_Store
+.data/

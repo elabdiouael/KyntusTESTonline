@@ -45,6 +45,8 @@ export type FinishReason = 'submitted' | 'timeout' | 'violations';
 export type Stage = 'briefing' | 'exam' | 'results';
 
 export interface ExamSession {
+  /** Identifie ce passage du test auprès du serveur. Vide avant le départ. */
+  readonly id: string;
   readonly stage: Stage;
   readonly candidate: string;
   readonly startedAt: number | null;

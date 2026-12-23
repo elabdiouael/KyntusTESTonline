@@ -104,8 +104,8 @@ export function StartForm({ initialName, fullscreenAvailable, onStart }: StartFo
             }}
           />
           <span>
-            J’accepte le mode verrouillé : plein écran obligatoire, sorties enregistrées, arrêt du
-            test après {EXAM_CONFIG.maxViolations} violations.
+            J’accepte le mode verrouillé (plein écran obligatoire, sorties enregistrées, arrêt après{' '}
+            {EXAM_CONFIG.maxViolations} violations) et l’envoi de mes réponses au recruteur.
           </span>
         </label>
         {consentError ? <ErrorText id={`${id}-consent-error`}>{consentError}</ErrorText> : null}

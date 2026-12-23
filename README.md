@@ -1,6 +1,6 @@
 # Kyntus, test technique en ligne
 
-Application Next.js qui fait passer un test technique en plein écran verrouillé : 20 questions d'algorithmique Java, 5 questions frontend, 35 minutes, correction complète à la fin. Aucun serveur ni base de données : tout se passe dans le navigateur.
+Application Next.js qui fait passer un test technique en plein écran verrouillé : 20 questions d'algorithmique Java, 5 questions frontend, 35 minutes, correction complète à la fin. Le recruteur retrouve chaque test dans `/admin`.
 
 ## Démarrer
 
@@ -27,6 +27,14 @@ Au survol, les surfaces se taillent en facettes. Tout part d'une variable CSS, `
 
 Le plein écran et le verrouillage du clavier exigent une page servie en HTTPS (ou `localhost`).
 
+## Espace recruteur
+
+`/admin` liste les candidats avec leur score, leur durée et leurs violations, puis montre chaque réponse. L'identifiant est `admin` ; le mot de passe initial n'est pas dans le dépôt, seule son empreinte y est. Pour en choisir un autre, définissez `ADMIN_PASSWORD` (et `ADMIN_USERNAME` si besoin) dans Vercel, puis redéployez.
+
+Les tests sont enregistrés dans PostgreSQL. Sur Vercel, reliez une base Neon au projet : elle fournit `DATABASE_URL`, et les tables se créent seules. En local, sans cette variable, tout va dans `.data/store.json`.
+
+Le navigateur du candidat envoie l'avancement pendant le test, puis le résultat final. Un test terminé ne peut plus être modifié. La note est calculée par le serveur à partir des réponses.
+
 ## Régler le test
 
 Tout est dans `src/config/exam.ts` : durée, nombre de violations avant l'arrêt automatique, seuils de couleur du chronomètre, nom de la marque.
@@ -46,12 +54,14 @@ src/
 │   ├── useExamSession.ts    réponses, chronomètre, sauvegarde, reprise
 │   └── …                    compte à rebours, inclinaison 3D, bouton magnétique
 ├── lib/            API plein écran, coloration syntaxique, score, stockage
+│   └── server/     base de données, connexion du recruteur
 ├── styles/         surfaces de verre partagées
 └── components/
     ├── ExamApp.tsx enchaîne briefing, test et résultats
     ├── scene/      la scène Three.js, unique et persistante
     ├── briefing/   accueil, formulaire, vérification du poste
     ├── arena/      le test
+    ├── admin/      espace recruteur
     ├── results/    résultats, rapport d'intégrité, correction
     └── ui/         bouton, fenêtre, bloc de code, etc.
 ```
@@ -77,5 +87,6 @@ Comportement attendu selon le navigateur. Seul Chromium a été testé jusqu'ici
 ## Limites à connaître
 
 - **Les bonnes réponses sont dans le code envoyé au navigateur.** Un candidat à l'aise avec les outils de développement peut les lire avant de commencer. Pour un recrutement à enjeu, il faut corriger côté serveur.
-- **Les résultats restent sur le poste du candidat** (`localStorage`). Rien n'est transmis au recruteur, et un candidat peut refaire le test.
+- **Un candidat peut refaire le test.** Chaque passage apparaît séparément dans `/admin`.
+- **Les réponses reçues sont déclarées par le navigateur.** Un candidat très technique pourrait en envoyer de fausses.
 - **Un navigateur ne verrouille pas l'ordinateur.** Un téléphone, un second appareil ou une capture d'écran du système restent hors de portée.

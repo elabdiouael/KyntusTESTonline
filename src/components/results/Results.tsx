@@ -12,6 +12,7 @@ import { TiltCard } from '@/components/ui/TiltCard';
 import { Wordmark } from '@/components/ui/Wordmark';
 import { EXAM_CONFIG } from '@/config/exam';
 import { useScrollMorph } from '@/hooks/useMorphInput';
+import type { SyncStatus } from '@/hooks/useAttemptSync';
 import { FINISH_LABEL, formatDate, formatDuration, plural } from '@/lib/format';
 import { describeScore, type ExamScore } from '@/lib/scoring';
 import type { ExamSession } from '@/types/exam';
@@ -24,12 +25,28 @@ import styles from './Results.module.css';
 interface ResultsProps {
   readonly session: ExamSession;
   readonly score: ExamScore;
+  readonly syncStatus: SyncStatus;
+  readonly onRetrySync: () => void;
   readonly highlightedTier: number | null;
   readonly onHighlightTier: (tier: number | null) => void;
   readonly onRetake: () => void;
 }
 
-export function Results({ session, score, highlightedTier, onHighlightTier, onRetake }: ResultsProps) {
+const SYNC_TEXT: Readonly<Record<Exclude<SyncStatus, 'idle'>, string>> = {
+  sending: 'Envoi au recruteur en cours. Gardez cette page ouverte.',
+  sent: 'Vos résultats ont été transmis au recruteur.',
+  failed: 'L’envoi au recruteur a échoué. Vérifiez votre connexion, puis réessayez.',
+};
+
+export function Results({
+  session,
+  score,
+  syncStatus,
+  onRetrySync,
+  highlightedTier,
+  onHighlightTier,
+  onRetake,
+}: ResultsProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [confirmingRetake, setConfirmingRetake] = useState(false);
   useScrollMorph();
@@ -74,7 +91,15 @@ export function Results({ session, score, highlightedTier, onHighlightTier, onRe
             <p className={styles.verdict} data-morph="text">
               {score.percent} % de bonnes réponses. {describeScore(score.percent)}
             </p>
+            <p className={styles.sync} data-status={syncStatus} role="status">
+              {syncStatus === 'idle' ? null : SYNC_TEXT[syncStatus]}
+            </p>
             <div className={styles.actions}>
+              {syncStatus === 'failed' ? (
+                <Button variant="primary" onClick={onRetrySync}>
+                  Renvoyer mes résultats
+                </Button>
+              ) : null}
               <Button
                 variant="primary"
                 onClick={() => document.getElementById('correction')?.scrollIntoView()}
@@ -161,6 +186,11 @@ export function Results({ session, score, highlightedTier, onHighlightTier, onRe
             <p>
               Ces résultats et leur correction seront effacés de ce navigateur. Vous repartirez de
               l’écran d’accueil, avec les mêmes 25 questions.
+            </p>
+            <p>
+              {syncStatus === 'sent'
+                ? 'Le recruteur garde ce premier passage et verra aussi le suivant.'
+                : 'Ils n’ont pas encore été transmis au recruteur : ils seraient perdus.'}
             </p>
           </Dialog>
         ) : null}

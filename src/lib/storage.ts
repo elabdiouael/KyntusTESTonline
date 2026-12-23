@@ -1,4 +1,5 @@
 import { EXAM_CONFIG } from '@/config/exam';
+import { createId } from '@/lib/id';
 import type { ExamSession } from '@/types/exam';
 
 /** Le navigateur peut interdire le stockage (navigation privée, quota) : l'échec est sans conséquence. */
@@ -7,7 +8,9 @@ export function loadSession(): ExamSession | null {
     const raw = window.localStorage.getItem(EXAM_CONFIG.storageKey);
     if (!raw) return null;
     const parsed: unknown = JSON.parse(raw);
-    return isExamSession(parsed) ? parsed : null;
+    if (!isExamSession(parsed)) return null;
+    // Les tests enregistrés avant l'envoi au recruteur n'ont pas d'identifiant.
+    return parsed.id ? parsed : { ...parsed, id: createId() };
   } catch {
     return null;
   }
@@ -26,6 +29,25 @@ export function clearSession(): void {
     window.localStorage.removeItem(EXAM_CONFIG.storageKey);
   } catch {
     // Rien à effacer.
+  }
+}
+
+const DELIVERED_KEY = `${EXAM_CONFIG.storageKey}.sent`;
+
+/** Vrai si le serveur a déjà confirmé la réception de ce test. */
+export function isDelivered(id: string): boolean {
+  try {
+    return window.localStorage.getItem(DELIVERED_KEY) === id;
+  } catch {
+    return false;
+  }
+}
+
+export function markDelivered(id: string): void {
+  try {
+    window.localStorage.setItem(DELIVERED_KEY, id);
+  } catch {
+    // Au pire, le test est renvoyé au prochain chargement : le serveur ignore les doublons.
   }
 }
 

@@ -71,8 +71,8 @@ export function SystemCheck({ system }: { readonly system: SystemStatus | null }
         })}
       </ul>
       <p className={styles.privacy} data-morph="text">
-        Rien n’est envoyé sur un serveur. Votre nom, vos réponses et le journal des sorties restent
-        dans ce navigateur.
+        Pendant le test, votre nom, vos réponses et le journal des sorties sont transmis au
+        recruteur, qui peut les consulter ensuite.
       </p>
     </TiltCard>
   );

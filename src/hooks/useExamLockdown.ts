@@ -10,6 +10,7 @@ import {
   lockEscapeKey,
   unlockKeyboard,
 } from '@/lib/fullscreen';
+import { createId } from '@/lib/id';
 import type { Incident, IncidentKind } from '@/types/exam';
 
 /** Signaux rapprochés (blur + visibilitychange + fullscreenchange) : un seul incident. */
@@ -73,10 +74,6 @@ export interface ExamLockdown {
   readonly resume: () => Promise<boolean>;
   /** Libère clavier, plein écran, écouteurs et défilement. */
   readonly release: () => Promise<void>;
-}
-
-function createId(): string {
-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
 /** Libellé du raccourci s'il doit être bloqué, sinon `null`. */

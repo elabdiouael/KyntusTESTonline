@@ -9,6 +9,7 @@ import { SceneAnchorProvider } from '@/components/scene/SceneAnchor';
 import { SceneLayer } from '@/components/scene/SceneLayer';
 import { EXAM_CONFIG } from '@/config/exam';
 import { QUESTIONS } from '@/data/questions';
+import { useAttemptSync } from '@/hooks/useAttemptSync';
 import { useExamLockdown } from '@/hooks/useExamLockdown';
 import { useExamSession } from '@/hooks/useExamSession';
 import { useTouchMorph } from '@/hooks/useMorphInput';
@@ -20,6 +21,7 @@ export function ExamApp() {
   useTouchMorph();
   const api = useExamSession();
   const { session, restoredMidExam, start, finish, reset } = api;
+  const sync = useAttemptSync(session);
   const [confirmingFinish, setConfirmingFinish] = useState(false);
   const [highlightedTier, setHighlightedTier] = useState<number | null>(null);
 
@@ -108,6 +110,8 @@ export function ExamApp() {
                 key="results"
                 session={session}
                 score={score}
+                syncStatus={sync.status}
+                onRetrySync={sync.retry}
                 highlightedTier={highlightedTier}
                 onHighlightTier={setHighlightedTier}
                 onRetake={handleRetake}

@@ -102,6 +102,23 @@
   height: min(76svh, 42rem);
 }
 
+.sync {
+  max-width: 26rem;
+  min-height: 1.5em;
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  font-weight: 560;
+}
+
+.sync[data-status='sent'] {
+  color: var(--emerald-ink);
+}
+
+.sync[data-status='failed'] {
+  color: var(--crimson-ink);
+}
+
 /* ───────────── Analyse ───────────── */
 .analysis {
   display: grid;

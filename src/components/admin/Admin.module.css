@@ -1,0 +1,390 @@
+.shell {
+  min-height: 100dvh;
+  background:
+    radial-gradient(46rem 30rem at 92% -6%, rgba(56, 189, 248, 0.2), transparent 70%),
+    radial-gradient(40rem 26rem at 70% -12%, rgba(0, 82, 255, 0.12), transparent 70%);
+}
+
+.page {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 1.5rem var(--gutter) 5rem;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: color-mix(in srgb, var(--cobalt) calc(var(--on) * 100%), var(--ink-soft));
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--t-base) ease;
+}
+
+.back svg {
+  transform: translateX(calc(var(--on) * -5px));
+  transition: transform 520ms var(--ease-spring);
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin: clamp(1.75rem, 4vw, 3rem) 0 2rem;
+}
+
+.heading > div {
+  min-width: 0;
+}
+
+.heading h1 {
+  font-size: clamp(2.25rem, 1.4rem + 3vw, 3.75rem);
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  margin-top: 0.625rem;
+  color: var(--ink-soft);
+}
+
+.total {
+  font-size: clamp(3.5rem, 2rem + 5vw, 6rem);
+  font-stretch: 120%;
+  font-weight: 680;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--cobalt) calc(var(--on) * 100%), var(--ink));
+  transform: skewX(calc(var(--on) * -6deg));
+  transition:
+    transform 640ms var(--ease-spring),
+    color var(--t-slow) ease;
+}
+
+.total small {
+  color: var(--ink-faint);
+  margin-left: 0.15em;
+  font-size: 1.5rem;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+/* ───────────── Connexion et mise en route ───────────── */
+.center {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 1.25rem;
+}
+
+.panel {
+  composes: acrylic facet from '../../styles/surfaces.module.css';
+  --r: var(--r-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.125rem;
+  width: min(100%, 27rem);
+  padding: clamp(1.5rem, 5vw, 2.25rem);
+}
+
+.panelTitle {
+  margin-top: 0.5rem;
+  font-size: var(--text-xl);
+}
+
+.panelText {
+  color: var(--ink-soft);
+}
+
+.steps {
+  display: grid;
+  gap: 0.625rem;
+  padding-left: 1.25rem;
+  list-style: decimal;
+}
+
+.steps li::marker {
+  color: var(--cobalt);
+  font-weight: 640;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  height: 3rem;
+  padding: 0 1rem;
+  border: 1px solid color-mix(in srgb, var(--cobalt) calc(var(--on) * 60%), var(--line-strong));
+  border-radius: calc(var(--r-m) * (1 - var(--on) * 0.5)) calc(var(--r-m) * (1 + var(--on) * 0.4));
+  corner-shape: round superellipse(calc(1 - var(--on)));
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  /* Sous 16 px, Safari sur iPhone zoome dans le champ. */
+  font-size: 1rem;
+  font-weight: 520;
+  transition: var(--morph);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--crimson-ink);
+  font-size: var(--text-s);
+  font-weight: 560;
+}
+
+.error svg {
+  margin-top: 0.17em;
+}
+
+/* ───────────── Liste ───────────── */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.search {
+  position: relative;
+  flex: 1 1 16rem;
+  max-width: 24rem;
+}
+
+.search svg {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  color: var(--ink-faint);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search .input {
+  padding-left: 2.75rem;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.625rem;
+}
+
+.table th {
+  padding: 0 1.25rem;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  font-weight: 600;
+  text-align: left;
+}
+
+.table tbody tr {
+  position: relative;
+  z-index: 0;
+}
+
+/*
+ * Un fond posé sur <tr> ignore les arrondis : la surface est un calque sous la ligne, porté
+ * par la première cellule (sur <tr>, il créerait une colonne de plus).
+ */
+.table tbody td:first-child::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: calc(var(--r-l) * (1 - var(--on) * 0.55)) calc(var(--r-l) * (1 + var(--on) * 0.45));
+  corner-shape: round superellipse(calc(1 - var(--on)));
+  background: var(--white);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--cobalt) calc(var(--on) * 42%), var(--line)),
+    0 calc(2px + var(--on) * 14px) calc(8px + var(--on) * 26px) calc(-2px - var(--on) * 12px)
+      rgba(0, 72, 224, calc(0.08 + var(--on) * 0.24));
+  transition: var(--morph);
+}
+
+.table td {
+  padding: 1rem 1.25rem;
+  font-weight: 560;
+}
+
+.name {
+  display: block;
+  color: color-mix(in srgb, var(--cobalt) calc(var(--on) * 100%), var(--ink));
+  font-size: var(--text-l);
+  font-weight: 640;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition: color var(--t-base) ease;
+}
+
+/* Toute la ligne ouvre le test. */
+.name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.name:focus-visible {
+  outline: none;
+}
+
+.name:focus-visible::after {
+  border-radius: var(--r-l);
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+.meta {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  font-weight: 450;
+}
+
+.status {
+  display: block;
+  color: var(--amber-ink);
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.status[data-status='running'] {
+  color: var(--cobalt-deep);
+}
+
+.score {
+  font-size: 1.625rem;
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.table .score {
+  font-weight: 660;
+}
+
+.score small {
+  color: var(--ink-faint);
+  font-size: 0.9375rem;
+  font-weight: 560;
+  letter-spacing: 0;
+}
+
+.tiers {
+  display: flex;
+  gap: 0.375rem 0.875rem;
+  white-space: nowrap;
+}
+
+.tiers li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--text-s);
+}
+
+.table td[data-alert] {
+  color: var(--crimson-ink);
+}
+
+.empty {
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-l);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.spin {
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (max-width: 860px) {
+  .table,
+  .table tbody {
+    display: block;
+  }
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    padding: 1.125rem;
+  }
+  .table td {
+    padding: 0;
+  }
+  .table .score {
+    text-align: right;
+  }
+  .tiers {
+    flex-wrap: wrap;
+  }
+  .table td:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .table td[data-label] {
+    font-size: var(--text-s);
+  }
+  .table td[data-label]::before {
+    content: attr(data-label) ' : ';
+    color: var(--ink-soft);
+    font-weight: 450;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1100px) {
+  .table th,
+  .table td {
+    padding-inline: 0.75rem;
+  }
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+  }
+}

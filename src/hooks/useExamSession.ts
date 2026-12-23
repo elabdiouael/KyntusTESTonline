@@ -3,10 +3,12 @@
 import { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
 import { EXAM_DURATION_MS } from '@/config/exam';
 import { QUESTIONS } from '@/data/questions';
+import { createId } from '@/lib/id';
 import { clearSession, loadSession, saveSession } from '@/lib/storage';
 import type { ExamSession, FinishReason, Incident, OptionIndex } from '@/types/exam';
 
 const INITIAL_SESSION: ExamSession = {
+  id: '',
   stage: 'briefing',
   candidate: '',
   startedAt: null,
@@ -23,7 +25,7 @@ const INITIAL_SESSION: ExamSession = {
 
 type Action =
   | { type: 'restore'; session: ExamSession }
-  | { type: 'start'; candidate: string; at: number; fullscreenEnforced: boolean }
+  | { type: 'start'; id: string; candidate: string; at: number; fullscreenEnforced: boolean }
   | { type: 'answer'; questionId: number; option: OptionIndex }
   | { type: 'go'; index: number }
   | { type: 'step'; delta: 1 | -1 }
@@ -45,6 +47,7 @@ function reducer(state: ExamSession, action: Action): ExamSession {
     case 'start':
       return {
         ...INITIAL_SESSION,
+        id: action.id,
         stage: 'exam',
         candidate: action.candidate,
         startedAt: action.at,
@@ -142,7 +145,7 @@ export function useExamSession(): ExamSessionApi {
   }, [hydrated, session]);
 
   const start = useCallback((candidate: string, fullscreenEnforced: boolean) => {
-    dispatch({ type: 'start', candidate, at: Date.now(), fullscreenEnforced });
+    dispatch({ type: 'start', id: createId(), candidate, at: Date.now(), fullscreenEnforced });
   }, []);
   const answer = useCallback((questionId: number, option: OptionIndex) => {
     dispatch({ type: 'answer', questionId, option });

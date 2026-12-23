@@ -14,6 +14,8 @@ import type { Answers, OptionIndex, Question } from '@/types/exam';
 import styles from './ReviewList.module.css';
 
 type Filter = 'all' | 'correct' | 'incorrect';
+/** La même correction sert au candidat et au recruteur : seule l'adresse change. */
+type Viewer = 'candidate' | 'recruiter';
 
 const OUTCOME_ICON = { correct: Check, incorrect: X, unanswered: Minus } as const;
 const OUTCOME_LABEL: Readonly<Record<QuestionOutcome, string>> = {
@@ -25,15 +27,22 @@ const OUTCOME_LABEL: Readonly<Record<QuestionOutcome, string>> = {
 const EMPTY_TEXT: Readonly<Record<Filter, string>> = {
   all: '',
   correct: 'Aucune réponse juste cette fois. Les explications sont dans l’onglet « Fausses ».',
-  incorrect: 'Aucune erreur : vous avez répondu juste partout.',
+  incorrect: 'Aucune erreur : toutes les réponses sont justes.',
 };
+
+const VIEWER_TEXT = {
+  candidate: { chosen: 'Votre réponse', none: 'Vous n’avez pas répondu à cette question.' },
+  recruiter: { chosen: 'Réponse du candidat', none: 'Le candidat n’a pas répondu à cette question.' },
+} as const;
 
 function ReviewDetail({
   question,
   answer,
+  viewer,
 }: {
   readonly question: Question;
   readonly answer: OptionIndex | undefined;
+  readonly viewer: Viewer;
 }) {
   return (
     <div className={styles.detail}>
@@ -49,10 +58,10 @@ function ReviewDetail({
             const mark = isCorrect ? 'correct' : isChosen ? 'wrong' : 'none';
             const tag = isCorrect
               ? isChosen
-                ? 'Votre réponse, juste'
+                ? `${VIEWER_TEXT[viewer].chosen}, juste`
                 : 'Bonne réponse'
               : isChosen
-                ? 'Votre réponse'
+                ? VIEWER_TEXT[viewer].chosen
                 : null;
             const Icon = isCorrect ? Check : X;
             return (
@@ -67,7 +76,7 @@ function ReviewDetail({
           })}
         </ul>
         {answer === undefined ? (
-          <p className={styles.explanation}>Vous n’avez pas répondu à cette question.</p>
+          <p className={styles.explanation}>{VIEWER_TEXT[viewer].none}</p>
         ) : null}
         <div className={styles.explanation}>
           <h4>Explication</h4>
@@ -80,7 +89,13 @@ function ReviewDetail({
   );
 }
 
-export function ReviewList({ answers }: { readonly answers: Answers }) {
+export function ReviewList({
+  answers,
+  viewer = 'candidate',
+}: {
+  readonly answers: Answers;
+  readonly viewer?: Viewer;
+}) {
   const reviewed = useMemo(
     () => QUESTIONS.map((question) => ({ question, outcome: getOutcome(question, answers) })),
     [answers],
@@ -179,7 +194,7 @@ export function ReviewList({ answers }: { readonly answers: Answers }) {
                     <ChevronDown className={styles.chevron} size={20} aria-hidden="true" />
                   </button>
                 </h3>
-                {open ? <ReviewDetail question={question} answer={answers[question.id]} /> : null}
+                {open ? <ReviewDetail question={question} answer={answers[question.id]} viewer={viewer} /> : null}
                 </div>
               </li>
             );
